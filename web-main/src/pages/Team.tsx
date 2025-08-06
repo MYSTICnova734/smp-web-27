@@ -74,6 +74,20 @@ const Team = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
+          <div className="container mx-auto px-4">
+            <div className="inline-flex items-center px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium mb-6">
+              Meet Our Team
+            </div>
+            <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
+              Our <span className="text-secondary">Team</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Dedicated students and volunteers working together to honor our martyrs and support their families with passion and commitment.
+            </p>
+          </div>
+        </section>
+        {/* Hero Section */}
         <section className="bg-gradient-patriotic py-16 text-center">
           <div className="container mx-auto px-4">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold text-primary-foreground mb-4">

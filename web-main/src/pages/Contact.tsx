@@ -58,14 +58,26 @@ const Contact = () => {
     },
     {
       icon: <Phone className="h-6 w-6" />,
-      title: "Call Us",
-      details: "+91 98765 43210",
-      action: "tel:+919876543210"
+      title: "Ankith Khaitan",
+      details: "+91 97431 14642",
+      action: "tel:+919743114642"
+    },
+    {
+      icon: <Phone className="h-6 w-6" />,
+      title: "Rajat Hariprakash", 
+      details: "+91 88842 00028",
+      action: "tel:+918884200028"
+    },
+    {
+      icon: <Phone className="h-6 w-6" />,
+      title: "Rohan",
+      details: "+91 63607 38746", 
+      action: "tel:+916360738746"
     },
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Visit Us",
-      details: "123 Heritage Street, Cultural District, New Delhi - 110001",
+      details: "Bengaluru, Karnataka, India",
       action: "#"
     }
   ];
@@ -76,13 +88,16 @@ const Contact = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-patriotic py-16 text-center">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
           <div className="container mx-auto px-4">
-            <h1 className="text-4xl md:text-5xl font-playfair font-bold text-primary-foreground mb-4">
-              Contact Us
+            <div className="inline-flex items-center px-4 py-2 bg-green-100 text-green-600 rounded-full text-sm font-medium mb-6">
+              Get In Touch
+            </div>
+            <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
+              Contact <span className="text-green-600">Us</span>
             </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto">
-              Get in touch with us to learn more about our mission or to join our community
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Get in touch with our team to learn more about our mission or to support the families of our brave martyrs
             </p>
           </div>
         </section>
@@ -97,9 +112,9 @@ const Contact = () => {
                   Get In Touch
                 </h2>
                 <p className="text-muted-foreground mb-8 leading-relaxed">
-                  We'd love to hear from you! Whether you have questions about our events, 
-                  want to volunteer, or are interested in sponsoring our initiatives, 
-                  don't hesitate to reach out.
+                  We'd love to hear from you! Whether you have questions about our initiatives, 
+                  want to volunteer, or are interested in sponsoring our mission to support martyrs' families, 
+                  don't hesitate to reach out to any of our team members.
                 </p>
                 
                 <div className="space-y-6">
@@ -254,27 +269,27 @@ const Contact = () => {
           </div>
         </section>
 
-        {/* Map Section */}
+        {/* Location Section */}
         <section className="py-16 bg-accent/20">
           <div className="container mx-auto px-4">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
-                Find Us
+                Our Location
               </h2>
               <p className="text-muted-foreground">
-                Visit our office in the heart of New Delhi's cultural district
+                Based in the heart of India's Silicon Valley
               </p>
             </div>
             
             <div className="bg-accent/40 rounded-lg p-8 text-center">
               <MapPin className="h-12 w-12 mx-auto mb-4 text-primary" />
-              <h3 className="text-xl font-semibold mb-2">Our Location</h3>
+              <h3 className="text-xl font-semibold mb-2">Bengaluru Operations</h3>
               <p className="text-muted-foreground mb-4">
-                123 Heritage Street, Cultural District<br />
-                New Delhi - 110001, India
+                Bengaluru, Karnataka<br />
+                India
               </p>
               <p className="text-sm text-muted-foreground">
-                We're located near major landmarks and easily accessible by public transport.
+                Serving communities across Karnataka and supporting martyrs' families nationwide.
               </p>
             </div>
           </div>

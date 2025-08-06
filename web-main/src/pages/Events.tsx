@@ -62,6 +62,20 @@ const Events = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
+          <div className="container mx-auto px-4">
+            <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
+              Our Activities
+            </div>
+            <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
+              Events & <span className="text-primary">Programs</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Join us in our mission to honor martyrs and support their families through meaningful events and community initiatives.
+            </p>
+          </div>
+        </section>
+        {/* Hero Section */}
         <section className="bg-gradient-patriotic py-16 text-center">
           <div className="container mx-auto px-4">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold text-primary-foreground mb-4">
