@@ -101,18 +101,21 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 shadow-patriotic"
-              >
-                Join Our Mission
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <a href="/sponsors" target="_blank" rel="noopener noreferrer">
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 shadow-patriotic"
+                >
+                  Join Our Mission
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
             </motion.div>
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
+            <a href="/about" target="_blank" rel="noopener noreferrer">
               <Button 
                 variant="outline" 
                 size="lg"
@@ -120,6 +123,7 @@ const Hero = () => {
               >
                 Learn More
               </Button>
+            </a>
             </motion.div>
           </motion.div>
 

@@ -58,7 +58,7 @@ const Footer = () => {
               <li className="flex items-center space-x-2">
                 <Mail className="w-4 h-4" />
                 <a href="mailto:info@samarpana.org" className="text-primary hover:text-primary/80 transition-colors">
-                  info@samarpana.org
+                  samarpana@pesu.edu
                 </a>
               </li>
             </ul>
@@ -68,9 +68,20 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Follow Us</h4>
             <div className="flex space-x-3 mb-4">
-              <Button size="sm" variant="ghost" className="text-background hover:bg-primary hover:text-primary-foreground p-2">
-                <Instagram className="w-4 h-4" />
-              </Button>
+              <a 
+                href="https://www.instagram.com/samarpana.india" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-center" // Added this class
+              >
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  className="text-background hover:bg-primary hover:text-primary-foreground p-2 flex items-center justify-center" // Added flex utilities
+                >
+                  <Instagram className="w-5 h-5" /> {/* Slightly increased icon size */}
+                </Button>
+              </a>
             </div>
             <p className="text-xs text-background/60">
               Stay updated with our latest initiatives and events.
@@ -81,15 +92,29 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-semibold mb-4">University Partner</h4>
             <div className="flex flex-col items-start space-y-3">
-              <img 
-                src="/pes-logo.png" 
-                alt="PES University Logo" 
-                className="w-20 h-20 object-contain"
-              />
+              <a 
+                href="https://pes.edu" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:opacity-80 transition-opacity"
+              >
+                <img 
+                  src="/pes-logo.png" 
+                  alt="PES University Logo" 
+                  className="w-20 h-20 object-contain"
+                />
+              </a>
               <div>
-                <p className="text-sm font-medium text-background">PES University</p>
-                <p className="text-xs text-background/60">Bengaluru, Karnataka</p>
-                <p className="text-xs text-background/60 mt-1">Supporting student initiatives</p>
+                <a 
+                  href="https://pes.edu" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  <p className="text-sm font-medium text-background">PES University</p>
+                  <p className="text-xs text-background/60">Bengaluru, Karnataka</p>
+                  <p className="text-xs text-background/60 mt-1">Supporting student initiatives</p>
+                </a>
               </div>
             </div>
           </div>
@@ -97,7 +122,7 @@ const Footer = () => {
 
         <div className="border-t border-background/20 mt-12 pt-8 text-center">
           <p className="text-sm text-background/60">
-            © 2024 Samarpana Initiative. All rights reserved. | Made with ❤️ by students for our heroes.
+            © 2025 Samarpana Initiative. All rights reserved. | Made with ❤️ by Samarpana Tech Team for our heroes.
           </p>
         </div>
       </div>
