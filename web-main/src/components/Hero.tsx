@@ -101,7 +101,7 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <a href="/sponsors" target="_blank" rel="noopener noreferrer">
+              <a href="/sponsors">
                 <Button 
                   size="lg" 
                   className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 shadow-patriotic"
@@ -115,7 +115,7 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-            <a href="/about" target="_blank" rel="noopener noreferrer">
+            <a href="/about">
               <Button 
                 variant="outline" 
                 size="lg"
@@ -133,10 +133,10 @@ const Hero = () => {
             variants={statsVariants}
           >
             {[
-              { value: "500+", label: "Families Supported", color: "text-primary" },
-              { value: "₹50L+", label: "Funds Raised", color: "text-secondary" },
-              { value: "25+", label: "Events Organized", color: "text-primary" },
-              { value: "10K+", label: "Lives Impacted", color: "text-secondary" }
+              { value: "170+", label: "Families Helped", color: "text-primary" },
+              { value: "₹54 Lakhs+", label: "Funds Raised", color: "text-secondary" },
+              { value: "4000+", label: "Jawans Participation", color: "text-primary" },
+              { value: "1.5 Lakh+", label: "Social Media Reach", color: "text-secondary" }
             ].map((stat, index) => (
               <motion.div
                 key={index}
