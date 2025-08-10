@@ -53,8 +53,8 @@ const Contact = () => {
     {
       icon: <Mail className="h-6 w-6" />,
       title: "Email Us",
-      details: "info@samarpana.org",
-      action: "mailto:info@samarpana.org"
+      details: "samarpana@pesu.edu",
+      action: "mailto:samarpana@pesu.edu"
     },
     {
       icon: <Phone className="h-6 w-6" />,

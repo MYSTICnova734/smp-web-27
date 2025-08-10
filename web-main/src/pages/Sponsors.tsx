@@ -1,4 +1,4 @@
-import { ExternalLink, Heart, Star, Award, Phone, Mail, Building, Users, TrendingUp, HandHeart } from "lucide-react";
+import { ExternalLink, Heart, Star, Award, Phone, Building, Users, TrendingUp, HandHeart } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
@@ -148,23 +148,7 @@ const Sponsors = () => {
     }
   ];
 
-  const contacts = [
-    {
-      name: "Ankith Khaitan",
-      phone: "+91 97431 14642",
-      role: "Sponsorship Coordinator"
-    },
-    {
-      name: "Rajat Hariprakash",
-      phone: "+91 88842 00028",
-      role: "Partnership Manager"
-    },
-    {
-      name: "Rohan",
-      phone: "+91 63607 38746",
-      role: "Business Development"
-    }
-  ];
+  // Contacts moved to Contact page
 
   return (
     <div className="min-h-screen bg-background">
@@ -196,7 +180,7 @@ const Sponsors = () => {
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
                   <Heart className="h-8 w-8 text-green-600 mr-2" />
-                  <span className="text-3xl font-bold text-foreground">₹1.2Cr+</span>
+                  <span className="text-3xl font-bold text-foreground">₹54Lakhs+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Total Contributions</p>
               </div>
@@ -210,7 +194,7 @@ const Sponsors = () => {
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
                   <Users className="h-8 w-8 text-green-600 mr-2" />
-                  <span className="text-3xl font-bold text-foreground">500+</span>
+                  <span className="text-3xl font-bold text-foreground">170+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Families Benefited</p>
               </div>
@@ -256,39 +240,7 @@ const Sponsors = () => {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section className="py-16 bg-accent/10">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
-                Get in Touch
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Interested in becoming a sponsor? Contact our team to discuss partnership opportunities.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {contacts.map((contact, index) => (
-                <Card key={index} className="text-center">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Phone className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-1">{contact.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-3">{contact.role}</p>
-                    <a 
-                      href={`tel:${contact.phone}`}
-                      className="text-primary hover:text-primary/80 transition-colors font-medium"
-                    >
-                      {contact.phone}
-                    </a>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Spacer - Removed Get in Touch Section */}
 
         {/* Call to Action */}
         <section className="py-16">
@@ -299,19 +251,13 @@ const Sponsors = () => {
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
               Partner with us to make a meaningful impact in supporting the families of our brave martyrs who sacrificed everything for our nation.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex justify-center">
               <a 
-                href="tel:+919743114642" 
+                href="/contact" 
                 className="bg-primary text-primary-foreground px-6 py-3 rounded-md hover:bg-primary/90 transition-colors font-medium inline-flex items-center justify-center gap-2"
               >
                 <Phone className="h-4 w-4" />
                 Contact Us
-              </a>
-              <a 
-                href="#sponsors" 
-                className="border border-primary text-primary px-6 py-3 rounded-md hover:bg-primary hover:text-primary-foreground transition-colors font-medium"
-              >
-                View Sponsors
               </a>
             </div>
           </div>
