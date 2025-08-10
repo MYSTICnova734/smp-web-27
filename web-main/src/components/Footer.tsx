@@ -99,7 +99,7 @@ const Footer = () => {
                 className="hover:opacity-80 transition-opacity"
               >
                 <img 
-                  src="/pes-logo.png" 
+                  src="/pesu-emailer-logo.png" 
                   alt="PES University Logo" 
                   className="w-20 h-20 object-contain"
                 />

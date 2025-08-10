@@ -38,11 +38,18 @@ const Header = () => {
 
           {/* PES Logo */}
           <div className="hidden md:flex items-center">
-            <img 
-              src="/pes-logo.png" 
-              alt="PES University Logo" 
-              className="w-12 h-12 object-contain"
-            />
+            <a 
+              href="https://pes.edu" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hover:opacity-80 transition-opacity"
+            >
+              <img 
+                src="/pesu-emailer-logo.png" 
+                alt="PES University Logo" 
+                className="w-12 h-12 object-contain"
+              />
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
