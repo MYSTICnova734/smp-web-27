@@ -56,33 +56,41 @@ const About = () => {
                   Our Mission
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Samarpana was born from a simple yet powerful belief: that the sacrifices of our martyrs should never be forgotten, and their families deserve our unwavering support. As students, we recognized the need to bridge the gap between intention and action.
+                  Samarpana is a PES University student initiative that aims to raise awareness in our society about the costs of freedom and to show our appreciation to those who put their lives on the line so that we can live in peace.
                 </p>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Through fundraising events, awareness campaigns, and direct assistance programs, we work tirelessly to ensure that the families of our brave heroes receive the support they need and the recognition they deserve.
+                  It is our duty as the next generation to express our appreciation for the sacrifices and hardships made by those who have given their lives for the country. Every year, we commemorate them by holding a variety of fundraising activities with the goal of bringing joy to, and honouring, the lives of the martyrs' families.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Every initiative we undertake is driven by respect, gratitude, and a commitment to making a tangible difference in the lives of those who have given everything for our nation.
+                  Through fundraising events, awareness campaigns, and direct assistance programs, we work tirelessly to ensure that the families of our brave heroes receive the support they need and the recognition they deserve.
                 </p>
               </div>
               <div className="bg-accent/20 rounded-lg p-8">
                 <h3 className="text-2xl font-semibold mb-4">Our Impact</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">500+</div>
-                    <div className="text-sm text-muted-foreground">Families Supported</div>
+                    <div className="text-3xl font-bold text-primary">4000+</div>
+                    <div className="text-sm text-muted-foreground">Jawans Participation</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary">₹50L+</div>
+                    <div className="text-3xl font-bold text-secondary">21%</div>
+                    <div className="text-sm text-muted-foreground">Women Participation</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-primary">1.5 Lakh+</div>
+                    <div className="text-sm text-muted-foreground">Social Media Reach</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-secondary">170+</div>
+                    <div className="text-sm text-muted-foreground">Families Helped</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-primary">₹54 Lakhs+</div>
                     <div className="text-sm text-muted-foreground">Funds Raised</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">25+</div>
-                    <div className="text-sm text-muted-foreground">Events Organized</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary">10K+</div>
-                    <div className="text-sm text-muted-foreground">Lives Impacted</div>
+                    <div className="text-3xl font-bold text-secondary">3000+</div>
+                    <div className="text-sm text-muted-foreground">Football Every Run</div>
                   </div>
                 </div>
               </div>

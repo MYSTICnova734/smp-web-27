@@ -47,15 +47,15 @@ const About = () => {
                 Our Story
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Samarpana was born from a simple yet powerful idea: that the families of our martyrs 
-                deserve ongoing support beyond their initial sacrifice. As students, we recognized 
-                the need to create a sustainable platform that bridges the gap between society and 
-                these brave families.
+                Samarpana is a PES University student initiative that aims to raise awareness in
+                our society about the costs of freedom and to show our appreciation to those who
+                put their lives on the line so that we can live in peace.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Through fundraising events, awareness campaigns, and direct support programs, 
-                we ensure that the sacrifice of our heroes is never forgotten and their families 
-                are never alone in their journey.
+                It is our duty as the next generation to express our appreciation for the sacrifices and hardships 
+                made by those who have given their lives for the country. Every year, we commemorate them
+                by holding a variety of fundraising activities with the goal of bringing joy to, and honouring, 
+                the lives of the martyrs' families.
               </p>
             </div>
             
@@ -64,20 +64,20 @@ const About = () => {
               <h4 className="text-xl font-semibold text-foreground mb-6">Our Reach</h4>
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">25K+</div>
-                  <div className="text-sm text-muted-foreground">Instagram Followers</div>
+                  <div className="text-3xl font-bold text-primary mb-2">4000+</div>
+                  <div className="text-sm text-muted-foreground">Jawans Participation</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-secondary mb-2">15K+</div>
-                  <div className="text-sm text-muted-foreground">Facebook Reach</div>
+                  <div className="text-3xl font-bold text-secondary mb-2">1.5 Lakh+</div>
+                  <div className="text-sm text-muted-foreground">Social Media Reach</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">5K+</div>
-                  <div className="text-sm text-muted-foreground">LinkedIn Network</div>
+                  <div className="text-3xl font-bold text-primary mb-2">170+</div>
+                  <div className="text-sm text-muted-foreground">Families Helped</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-secondary mb-2">100+</div>
-                  <div className="text-sm text-muted-foreground">Media Features</div>
+                  <div className="text-3xl font-bold text-secondary mb-2">₹54Lakhs+</div>
+                  <div className="text-sm text-muted-foreground">Total Money Donated</div>
                 </div>
               </div>
             </div>
