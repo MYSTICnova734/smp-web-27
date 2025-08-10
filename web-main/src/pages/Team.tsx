@@ -11,7 +11,7 @@ const Team = () => {
       name: "Dr. Rajesh Kumar",
       role: "Founder & President",
       bio: "Dedicated to preserving Indian cultural values and promoting national unity through community initiatives.",
-      email: "rajesh.kumar@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43210",
       image: "/placeholder.svg",
       initials: "RK"
@@ -21,7 +21,7 @@ const Team = () => {
       name: "Priya Sharma",
       role: "Vice President",
       bio: "Passionate about organizing cultural events and fostering community engagement across diverse groups.",
-      email: "priya.sharma@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43211",
       image: "/placeholder.svg",
       initials: "PS"
@@ -31,7 +31,7 @@ const Team = () => {
       name: "Amit Patel",
       role: "Secretary",
       bio: "Expert in logistics and coordination, ensuring smooth execution of all organizational activities.",
-      email: "amit.patel@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43212",
       image: "/placeholder.svg",
       initials: "AP"
@@ -41,7 +41,7 @@ const Team = () => {
       name: "Meera Reddy",
       role: "Cultural Director",
       bio: "Renowned artist and cultural enthusiast dedicated to promoting traditional Indian arts and heritage.",
-      email: "meera.reddy@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43213",
       image: "/placeholder.svg",
       initials: "MR"
@@ -51,7 +51,7 @@ const Team = () => {
       name: "Vikram Singh",
       role: "Youth Coordinator",
       bio: "Inspiring young minds to connect with their roots while embracing modern values and principles.",
-      email: "vikram.singh@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43214",
       image: "/placeholder.svg",
       initials: "VS"
@@ -61,7 +61,7 @@ const Team = () => {
       name: "Sunita Joshi",
       role: "Community Outreach",
       bio: "Building bridges between communities and promoting harmony through various social initiatives.",
-      email: "sunita.joshi@samarpana.org",
+      email: "samarpana@pesu.edu",
       phone: "+91 98765 43215",
       image: "/placeholder.svg",
       initials: "SJ"
@@ -73,6 +73,20 @@ const Team = () => {
       <Header />
       
       <main className="pt-20">
+        {/* Hero Section */}
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
+          <div className="container mx-auto px-4">
+            <div className="inline-flex items-center px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium mb-6">
+              Meet Our Team
+            </div>
+            <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
+              Our <span className="text-secondary">Team</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Dedicated students and volunteers working together to honor our martyrs and support their families with passion and commitment.
+            </p>
+          </div>
+        </section>
         {/* Hero Section */}
         <section className="bg-gradient-patriotic py-16 text-center">
           <div className="container mx-auto px-4">

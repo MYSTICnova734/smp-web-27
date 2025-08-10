@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Footer = () => {
@@ -8,43 +8,58 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-tricolor rounded-full flex items-center justify-center">
-                <span className="text-xs font-bold text-primary-foreground">S</span>
-              </div>
-              <span className="text-xl font-playfair font-semibold">Samarpana</span>
-            </div>
+            
+              <img 
+                src="/samarpana-logo.png" 
+                alt="Samarpana Logo" 
+                className="w-20 h-20" 
+              />
+            
             <p className="text-sm text-background/80 leading-relaxed">
               Honoring our martyrs by supporting their families and keeping their legacy alive.
             </p>
+            <div className="flex items-center space-x-2">
+              <MapPin className="w-4 h-4" />
+              <span className="text-sm text-background/80">PES University, Bengaluru, Karnataka</span>
+            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Contact Team */}
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#home" className="text-background/80 hover:text-primary transition-colors">Home</a></li>
-              <li><a href="#about" className="text-background/80 hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#events" className="text-background/80 hover:text-primary transition-colors">Events</a></li>
-              <li><a href="#team" className="text-background/80 hover:text-primary transition-colors">Our Team</a></li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="font-semibold mb-4">Contact Our Team</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <div className="flex items-center space-x-2 mb-1">
+                  <Phone className="w-4 h-4" />
+                  <span className="font-medium text-background">Ankith Khaitan</span>
+                </div>
+                <a href="tel:+919743114642" className="text-primary hover:text-primary/80 transition-colors ml-6">
+                  +91 97431 14642
+                </a>
+              </li>
+              <li>
+                <div className="flex items-center space-x-2 mb-1">
+                  <Phone className="w-4 h-4" />
+                  <span className="font-medium text-background">Rajat Hariprakash</span>
+                </div>
+                <a href="tel:+918884200028" className="text-primary hover:text-primary/80 transition-colors ml-6">
+                  +91 88842 00028
+                </a>
+              </li>
+              <li>
+                <div className="flex items-center space-x-2 mb-1">
+                  <Phone className="w-4 h-4" />
+                  <span className="font-medium text-background">Rohan</span>
+                </div>
+                <a href="tel:+916360738746" className="text-primary hover:text-primary/80 transition-colors ml-6">
+                  +91 63607 38746
+                </a>
+              </li>
               <li className="flex items-center space-x-2">
                 <Mail className="w-4 h-4" />
-                <span className="text-background/80">contact@samarpana.org</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Phone className="w-4 h-4" />
-                <span className="text-background/80">+91 98765 43210</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <MapPin className="w-4 h-4" />
-                <span className="text-background/80">Mumbai, Maharashtra</span>
+                <a href="mailto:samarpana@pesu.edu" className="text-primary hover:text-primary/80 transition-colors">
+                  samarpana@pesu.edu
+                </a>
               </li>
             </ul>
           </div>
@@ -56,16 +71,27 @@ const Footer = () => {
               <Button size="sm" variant="ghost" className="text-background hover:bg-primary hover:text-primary-foreground p-2">
                 <Instagram className="w-4 h-4" />
               </Button>
-              <Button size="sm" variant="ghost" className="text-background hover:bg-primary hover:text-primary-foreground p-2">
-                <Facebook className="w-4 h-4" />
-              </Button>
-              <Button size="sm" variant="ghost" className="text-background hover:bg-primary hover:text-primary-foreground p-2">
-                <Linkedin className="w-4 h-4" />
-              </Button>
             </div>
             <p className="text-xs text-background/60">
               Stay updated with our latest initiatives and events.
             </p>
+          </div>
+
+          {/* PES University */}
+          <div className="space-y-4">
+            <h4 className="font-semibold mb-4">University Partner</h4>
+            <div className="flex flex-col items-start space-y-3">
+              <img 
+                src="/pes-logo.png" 
+                alt="PES University Logo" 
+                className="w-20 h-20 object-contain"
+              />
+              <div>
+                <p className="text-sm font-medium text-background">PES University</p>
+                <p className="text-xs text-background/60">Bengaluru, Karnataka</p>
+                <p className="text-xs text-background/60 mt-1">Supporting student initiatives</p>
+              </div>
+            </div>
           </div>
         </div>
 

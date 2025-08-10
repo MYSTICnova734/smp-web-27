@@ -1,16 +1,40 @@
+import { useState, useEffect } from "react";
+import { AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import NewsSpotlight from "@/components/NewsSpotlight";
 import Footer from "@/components/Footer";
+import LoadingPage from "@/components/LoadingPage";
 
 const Index = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Always show loading page on first visit to home page
+    setIsLoading(true);
+  }, []);
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+    // Add loaded class to body for honor guard animation
+    document.body.classList.add('loaded');
+  };
+
   return (
-    <div className="min-h-screen font-inter">
-      <Header />
-      <Hero />
-      <About />
-      <Footer />
-    </div>
+    <AnimatePresence mode="wait">
+      {isLoading ? (
+        <LoadingPage key="loading" onLoadingComplete={handleLoadingComplete} />
+      ) : (
+        <div key="main" className="min-h-screen font-inter">
+          <Header />
+          <Hero />
+          <About />
+          <NewsSpotlight />
+          <Footer />
+        </div>
+      )}
+    </AnimatePresence>
   );
 };
 

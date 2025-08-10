@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AnimatedLogo from "./AnimatedLogo";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/#about" },
+    { name: "About", href: "/about" },
     { name: "Events", href: "/events" },
     { name: "Team", href: "/team" },
     { name: "Sponsors", href: "/sponsors" },
@@ -16,17 +17,10 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-tricolor rounded-full flex items-center justify-center">
-              <span className="text-xs font-bold text-primary-foreground">S</span>
-            </div>
-            <span className="text-xl font-playfair font-semibold text-foreground">
-              Samarpana
-            </span>
-          </div>
+          <AnimatedLogo size="xl" showText={false} />
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
@@ -41,6 +35,15 @@ const Header = () => {
               </a>
             ))}
           </nav>
+
+          {/* PES Logo */}
+          <div className="hidden md:flex items-center">
+            <img 
+              src="/pes-logo.png" 
+              alt="PES University Logo" 
+              className="w-12 h-12 object-contain"
+            />
+          </div>
 
           {/* Mobile Menu Button */}
           <Button
