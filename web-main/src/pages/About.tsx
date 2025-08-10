@@ -157,31 +157,7 @@ const About = () => {
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="py-16 bg-gradient-patriotic">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-playfair font-bold text-primary-foreground mb-4">
-              Join Our Mission
-            </h2>
-            <p className="text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-              Be part of something bigger. Help us continue supporting the families of our brave martyrs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="/contact" 
-                className="bg-primary-foreground text-primary px-6 py-3 rounded-md hover:bg-primary-foreground/90 transition-colors font-medium"
-              >
-                Get Involved
-              </a>
-              <a 
-                href="/sponsors" 
-                className="border border-primary-foreground text-primary-foreground px-6 py-3 rounded-md hover:bg-primary-foreground hover:text-primary transition-colors font-medium"
-              >
-                Become a Sponsor
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* Call to Action section has been removed */}
       </main>
 
       <Footer />
