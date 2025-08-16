@@ -102,6 +102,7 @@ const Hero = () => {
               whileTap={{ scale: 0.95 }}
             >
               <a href="/sponsors">
+              <a href="/sponsors">
                 <Button 
                   size="lg" 
                   className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 shadow-patriotic"
@@ -115,6 +116,15 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
+              <a href="/about">
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3"
+                >
+                  Learn More
+                </Button>
+              </a>
             <a href="/about">
               <Button 
                 variant="outline" 
