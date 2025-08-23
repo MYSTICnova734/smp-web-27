@@ -50,7 +50,7 @@ const About = () => {
         {/* Mission Section */}
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
               <div>
                 <h2 className="text-3xl font-playfair font-bold text-foreground mb-6">
                   Our Mission
@@ -65,33 +65,42 @@ const About = () => {
                   Through fundraising events, awareness campaigns, and direct assistance programs, we work tirelessly to ensure that the families of our brave heroes receive the support they need and the recognition they deserve.
                 </p>
               </div>
-              <div className="bg-accent/20 rounded-lg p-8">
-                <h3 className="text-2xl font-semibold mb-4">Our Impact</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">4000+</div>
-                    <div className="text-sm text-muted-foreground">Jawans Participation</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary">21%</div>
-                    <div className="text-sm text-muted-foreground">Women Participation</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">1.5 Lakh+</div>
-                    <div className="text-sm text-muted-foreground">Social Media Reach</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary">170+</div>
-                    <div className="text-sm text-muted-foreground">Families Helped</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">₹54 Lakhs+</div>
-                    <div className="text-sm text-muted-foreground">Funds Raised</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary">3000+</div>
-                    <div className="text-sm text-muted-foreground">Footfall Every Run</div>
-                  </div>
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src="/smp_imgs/family2.jpg" 
+                  alt="Supporting Martyr Families" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            
+            {/* Our Impact Section (Moved Below) */}
+            <div className="bg-accent/20 rounded-lg p-8">
+              <h3 className="text-2xl font-semibold mb-4">Our Impact</h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary">4000+</div>
+                  <div className="text-sm text-muted-foreground">Jawans Participation</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-secondary">21%</div>
+                  <div className="text-sm text-muted-foreground">Women Participation</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary">1.5 Lakh+</div>
+                  <div className="text-sm text-muted-foreground">Social Media Reach</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-secondary">170+</div>
+                  <div className="text-sm text-muted-foreground">Families Helped</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-primary">₹54 Lakhs+</div>
+                  <div className="text-sm text-muted-foreground">Funds Raised</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-secondary">3000+</div>
+                  <div className="text-sm text-muted-foreground">Footfall Every Run</div>
                 </div>
               </div>
             </div>
@@ -126,7 +135,7 @@ const About = () => {
           </div>
         </section>
 
-        {/* Gallery Placeholder Section */}
+        {/* Gallery Section */}
         <section className="py-16">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
@@ -138,22 +147,102 @@ const About = () => {
               </p>
             </div>
             
-            {/* Placeholder for images and videos in collage format */}
+            {/* Image and video collage */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {Array.from({ length: 8 }, (_, i) => (
-                <div 
-                  key={i} 
-                  className={`bg-accent/20 rounded-lg flex items-center justify-center text-muted-foreground ${
-                    i === 0 || i === 3 ? 'md:col-span-2 h-48' : 'h-32'
-                  }`}
+              {/* Featured image 1 - spans 2 columns */}
+              <div className="md:col-span-2 h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/group-main.jpg" 
+                  alt="Samarpana Group" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/garba-view.png" 
+                  alt="Garba Event" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/law-students-2.jpg" 
+                  alt="Law Students" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Video 1 */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md">
+                <video 
+                  controls
+                  className="w-full h-full object-cover"
                 >
-                  <span className="text-sm">Image/Video {i + 1}</span>
-                </div>
-              ))}
+                  <source src="/smp_imgs/IMG_1391.MOV" type="video/quicktime" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/flower-felicite.jpg" 
+                  alt="Flower Felicitation" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              
+              {/* Featured image 2 - spans 2 columns */}
+              <div className="md:col-span-2 h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/garba-dj.png" 
+                  alt="Garba DJ Night" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Video 2 */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md">
+                <video 
+                  controls
+                  className="w-full h-full object-cover"
+                >
+                  <source src="/smp_imgs/IMG_1392.MOV" type="video/quicktime" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/vk-sir-speaking.jpg" 
+                  alt="VK Sir Speaking" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/consult-health.jpg" 
+                  alt="Health Consultation" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              
+              {/* Regular image */}
+              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+                <img 
+                  src="/smp_imgs/family1.jpg" 
+                  alt="Family Support" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              Gallery content will be added here in collage format
-            </p>
           </div>
         </section>
 

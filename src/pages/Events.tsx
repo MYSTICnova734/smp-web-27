@@ -77,12 +77,20 @@ const Events = () => {
                   key={event.id} 
                   className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8`}
                 >
-                  {/* Image Placeholder */}
+                  {/* Image Container */}
                   <div className="md:w-1/2 bg-accent/10 rounded-lg flex items-center justify-center min-h-[300px] overflow-hidden">
-                    <div className="text-center p-6">
-                      <ImageIcon className="h-16 w-16 mx-auto text-muted-foreground/40 mb-4" />
-                      <p className="text-muted-foreground/60 font-medium">Event Image Placeholder</p>
-                    </div>
+                    {event.title === "Veero Ki Rakhi" ? (
+                      <img 
+                        src="/smp_imgs/veeron-ki-rakhi.png" 
+                        alt="Veeron Ki Rakhi" 
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center p-6">
+                        <ImageIcon className="h-16 w-16 mx-auto text-muted-foreground/40 mb-4" />
+                        <p className="text-muted-foreground/60 font-medium">Event Image Placeholder</p>
+                      </div>
+                    )}
                   </div>
                   
                   {/* Event Card */}
