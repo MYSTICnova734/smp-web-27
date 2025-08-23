@@ -63,24 +63,7 @@ const NewsSpotlight = () => {
           </motion.div>
         </div>
 
-        {/* Achievements Stats */}
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          {achievements.map((achievement, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-primary mb-2">
-                {achievement.number}
-              </div>
-              <div className="text-sm text-muted-foreground">
-                {achievement.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
+        
 
         {/* News Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

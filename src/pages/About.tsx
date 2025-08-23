@@ -41,7 +41,7 @@ const About = () => {
             <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
               About <span className="text-primary">Samarpana</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-justify px-4">
               A student-led initiative dedicated to honoring our martyrs and supporting their families through meaningful action and community engagement.
             </p>
           </div>
@@ -55,13 +55,13 @@ const About = () => {
                 <h2 className="text-3xl font-playfair font-bold text-foreground mb-6">
                   Our Mission
                 </h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Samarpana is a PES University student initiative that aims to raise awareness in our society about the costs of freedom and to show our appreciation to those who put their lives on the line so that we can live in peace.
+                <p className="text-muted-foreground mb-6 leading-relaxed text-justify">
+                  Samarpana is a student initiative that aims to raise awareness in our society about the costs of freedom and to show our appreciation to those who put their lives on the line so that we can live in peace.
                 </p>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
+                <p className="text-muted-foreground mb-6 leading-relaxed text-justify">
                   It is our duty as the next generation to express our appreciation for the sacrifices and hardships made by those who have given their lives for the country. Every year, we commemorate them by holding a variety of fundraising activities with the goal of bringing joy to, and honouring, the lives of the martyrs' families.
                 </p>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed text-justify">
                   Through fundraising events, awareness campaigns, and direct assistance programs, we work tirelessly to ensure that the families of our brave heroes receive the support they need and the recognition they deserve.
                 </p>
               </div>
@@ -90,7 +90,7 @@ const About = () => {
                   </div>
                   <div className="text-center">
                     <div className="text-3xl font-bold text-secondary">3000+</div>
-                    <div className="text-sm text-muted-foreground">Football Every Run</div>
+                    <div className="text-sm text-muted-foreground">Footfall Every Run</div>
                   </div>
                 </div>
               </div>
@@ -105,7 +105,7 @@ const About = () => {
               <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
                 Our Values
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-muted-foreground max-w-2xl mx-auto text-justify px-6">
                 These core principles guide everything we do and shape our approach to supporting martyr families.
               </p>
             </div>
@@ -118,7 +118,7 @@ const About = () => {
                       {value.icon}
                     </div>
                     <h3 className="font-semibold text-lg mb-2">{value.title}</h3>
-                    <p className="text-sm text-muted-foreground">{value.description}</p>
+                    <p className="text-sm text-muted-foreground text-justify">{value.description}</p>
                   </CardContent>
                 </Card>
               ))}

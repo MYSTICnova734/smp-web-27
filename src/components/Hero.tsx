@@ -56,7 +56,7 @@ const Hero = () => {
           >
             <Heart className="w-4 h-4 text-primary mr-2" />
             <span className="text-sm font-medium text-accent-foreground">
-              Supporting Heroes' Families
+              Honouring our Heroes' Families
             </span>
           </motion.div>
 

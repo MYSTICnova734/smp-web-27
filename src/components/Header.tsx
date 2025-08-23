@@ -28,7 +28,7 @@ const Header = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors duration-200 relative group"
+                className="text-base font-medium text-foreground hover:text-primary transition-colors duration-200 relative group"
               >
                 {item.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
@@ -75,7 +75,7 @@ const Header = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block px-4 py-2 text-sm font-medium text-foreground hover:text-primary hover:bg-accent transition-colors duration-200"
+                  className="block px-4 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent transition-colors duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
