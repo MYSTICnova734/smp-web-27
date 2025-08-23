@@ -6,6 +6,7 @@ import About from "@/components/About";
 import NewsSpotlight from "@/components/NewsSpotlight";
 import Footer from "@/components/Footer";
 import LoadingPage from "@/components/LoadingPage";
+import SocialPopup from "@/components/SocialPopup";
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -32,6 +33,7 @@ const Index = () => {
           <About />
           <NewsSpotlight />
           <Footer />
+          <SocialPopup delay={3000} />
         </div>
       )}
     </AnimatePresence>
