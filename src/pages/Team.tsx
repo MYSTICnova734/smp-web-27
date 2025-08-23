@@ -75,8 +75,8 @@ const Team = () => {
             <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
               Our <span className="text-secondary">Team</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-justify">
-              Dedicated students and volunteers working together to honor our martyrs and support their families with passion and commitment.
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-center">
+              Dedicated students and volunteers working together to honour our martyrs and support their families with passion and commitment.
             </p>
           </div>
         </section>

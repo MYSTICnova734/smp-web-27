@@ -18,12 +18,14 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center h-20">
           {/* Logo */}
-          <AnimatedLogo size="xl" showText={false} />
+          <div className="w-32">
+            <AnimatedLogo size="xl" showText={false} />
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center justify-center flex-1 space-x-8">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -37,7 +39,7 @@ const Header = () => {
           </nav>
 
           {/* PES Logo */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex items-center w-32">
             <a 
               href="https://pes.edu" 
               target="_blank" 

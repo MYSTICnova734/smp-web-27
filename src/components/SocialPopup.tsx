@@ -39,7 +39,7 @@ const SocialPopup = ({
   
   const handleFollow = () => {
     // Open Instagram in a new tab
-    window.open("https://www.instagram.com/samarpana_pesu/", "_blank");
+    window.open("https://www.instagram.com/samarpana.india/", "_blank");
     handleDismiss();
   };
   

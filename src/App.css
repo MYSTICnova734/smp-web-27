@@ -5,6 +5,10 @@
   text-align: center;
 }
 
+.text-justify {
+  text-align: justify;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -40,3 +44,30 @@
 .read-the-docs {
   color: #888;
 }
+
+/* @keyframes gradientSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-gradient-animated {
+  background: linear-gradient(
+    -45deg,
+    #FF9933,
+    #ffffff,
+    #138808,
+    #FF9933
+  );
+  background-size: 400% 400%;
+  animation: gradientSlide 15s ease infinite;
+  -webkit-animation: gradientSlide 15s ease infinite;
+  -moz-animation: gradientSlide 15s ease infinite;
+  color: black;
+} */

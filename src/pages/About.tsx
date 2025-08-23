@@ -8,7 +8,7 @@ const About = () => {
     {
       icon: <Heart className="h-8 w-8 text-primary" />,
       title: "Compassion",
-      description: "We approach every family with empathy and understanding, honoring their sacrifice."
+      description: "We approach every family with empathy and understanding, honouring their sacrifice."
     },
     {
       icon: <Users className="h-8 w-8 text-secondary" />,
@@ -22,7 +22,7 @@ const About = () => {
     },
     {
       icon: <Award className="h-8 w-8 text-secondary" />,
-      title: "Honor",
+      title: "Honour",
       description: "Preserving the legacy and memory of our brave heroes for future generations."
     }
   ];
@@ -42,7 +42,7 @@ const About = () => {
               About <span className="text-primary">Samarpana</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-justify px-4">
-              A student-led initiative dedicated to honoring our martyrs and supporting their families through meaningful action and community engagement.
+              A student-led initiative dedicated to honouring our martyrs and supporting their families through meaningful action and community engagement.
             </p>
           </div>
         </section>
@@ -105,7 +105,7 @@ const About = () => {
               <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
                 Our Values
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-justify px-6">
+              <p className="text-muted-foreground max-w-2xl mx-auto text-center px-6">
                 These core principles guide everything we do and shape our approach to supporting martyr families.
               </p>
             </div>

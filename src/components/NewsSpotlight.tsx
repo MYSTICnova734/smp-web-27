@@ -16,8 +16,8 @@ const NewsSpotlight = () => {
     },
     {
       id: 2,
-      title: "Honor Ceremony at PES University",
-      description: "A special ceremony was organized to honor local martyrs with participation from over 500 students and faculty members.",
+      title: "Honour Ceremony at PES University",
+      description: "A special ceremony was organized to honour local martyrs with participation from over 500 students and faculty members.",
       date: "28 Dec 2023",
       category: "Event",
       icon: <Trophy className="h-5 w-5" />,

@@ -4,7 +4,7 @@ Samarpana: A student-run initiative to raise awareness and raise funds to suppor
 
 ## About
 
-This website serves as the online presence for Samarpana, providing information about our events, team, and mission to honor martyrs and support their families.
+This website serves as the online presence for Samarpana, providing information about our events, team, and mission to honour martyrs and support their families.
 
 ## Technology Stack
 

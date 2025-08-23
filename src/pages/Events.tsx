@@ -59,7 +59,7 @@ const Events = () => {
               Events & <span className="text-primary">Programs</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Join us in our mission to honor martyrs and support their families through meaningful events and community initiatives.
+              Join us in our mission to honour martyrs and support their families through meaningful events and community initiatives.
             </p>
           </div>
         </section>

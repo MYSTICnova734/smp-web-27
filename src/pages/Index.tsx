@@ -18,7 +18,7 @@ const Index = () => {
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
-    // Add loaded class to body for honor guard animation
+    // Add loaded class to body for honour guard animation
     document.body.classList.add('loaded');
   };
 
