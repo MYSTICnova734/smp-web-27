@@ -1,4 +1,9 @@
 {
+  "version": 2,
+  "github": {
+    "enabled": true,
+    "silent": true
+  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
