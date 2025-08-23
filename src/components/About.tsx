@@ -24,7 +24,7 @@ const About = () => {
                 Our Story
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Samarpana is a PES University student initiative that aims to raise awareness in
+                Samarpana is a student initiative that aims to raise awareness in
                 our society about the costs of freedom and to show our appreciation to those who
                 put their lives on the line so that we can live in peace.
               </p>
@@ -34,10 +34,12 @@ const About = () => {
                 by holding a variety of fundraising activities with the goal of bringing joy to, and honouring, 
                 the lives of the martyrs' families.
               </p>
+              <p className="text-muted-foreground leading-relaxed">
+                We believe that the true essence of patriotism lies not just in celebrating our freedom but in acknowledging the price at which it comes. Our team works tirelessly to organize events that not only raise funds but also create awareness about the stories of bravery that often go untold.
+              </p>
             </div>
           </div>
 
-          {/* Values section removed as requested */}
         </div>
       </div>
     </section>

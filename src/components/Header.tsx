@@ -47,7 +47,7 @@ const Header = () => {
               <img 
                 src="/pesu-emailer-logo.png" 
                 alt="PES University Logo" 
-                className="w-12 h-12 object-contain"
+                className="w-20 h-20 object-contain"
               />
             </a>
           </div>
