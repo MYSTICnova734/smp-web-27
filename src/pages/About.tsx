@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Users, Target, Award } from "lucide-react";
+import InstagramScriptLoader from "@/components/InstagramScriptLoader";
 
 const About = () => {
   const values = [
@@ -243,6 +244,103 @@ const About = () => {
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Featured Instagram Posts Section */}
+        <section className="py-16 bg-accent/10">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
+                Featured Posts
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Stay connected with our latest events and activities through our social media presence.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {/* Instagram Post 1 */}
+              <div className="flex justify-center">
+                <div className="w-full h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
+                  <iframe
+                    src="https://www.instagram.com/p/DMfjGrrypkV/embed"
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+              
+              {/* Instagram Post 2 */}
+              <div className="flex justify-center">
+                <div className="w-full h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
+                  <iframe
+                    src="https://www.instagram.com/p/DNZqTn8yCT5/embed"
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+              
+              {/* Instagram Post 3 */}
+              <div className="flex justify-center">
+                <div className="w-full h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
+                  <iframe
+                    src="https://www.instagram.com/p/DNI73AQyEar/embed"
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+            
+            {/* Second row of Instagram posts */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-8">
+              {/* Instagram Reel 1 */}
+              <div className="flex justify-center">
+                <div className="w-full h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
+                  <iframe
+                    src="https://www.instagram.com/reel/DNX8C5utny-/embed"
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+              
+              {/* Instagram Reel 2 */}
+              <div className="flex justify-center">
+                <div className="w-full h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
+                  <iframe
+                    src="https://www.instagram.com/reel/DMAgz8MtnE8/embed"
+                    width="100%"
+                    height="100%"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    className="w-full h-full"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+            
+            {/* Load Instagram Embed Script */}
+            <InstagramScriptLoader />
           </div>
         </section>
 

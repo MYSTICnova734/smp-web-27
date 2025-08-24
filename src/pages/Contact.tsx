@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, AlertCircle, CheckCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/components/ui/use-toast";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -20,6 +21,7 @@ interface ContactForm {
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const { toast } = useToast();
   
   const form = useForm<ContactForm>({
@@ -34,19 +36,46 @@ const Contact = () => {
 
   const onSubmit = async (data: ContactForm) => {
     setIsSubmitting(true);
+    setSubmitStatus("idle");
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    console.log("Form submitted:", data);
-    
-    toast({
-      title: "Message Sent Successfully!",
-      description: "Thank you for reaching out. We'll get back to you soon.",
-    });
-    
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      const response = await fetch("https://formspree.io/f/mrbazpyr", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(data),
+      });
+      
+      if (response.ok) {
+        console.log("Form submitted successfully:", data);
+        setSubmitStatus("success");
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you for reaching out. We'll get back to you soon.",
+        });
+        form.reset();
+      } else {
+        console.error("Form submission failed:", response);
+        setSubmitStatus("error");
+        toast({
+          variant: "destructive",
+          title: "Message Failed to Send",
+          description: "There was an error sending your message. Please try again later.",
+        });
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setSubmitStatus("error");
+      toast({
+        variant: "destructive",
+        title: "Message Failed to Send",
+        description: "There was an error sending your message. Please try again later.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
@@ -168,7 +197,7 @@ const Contact = () => {
                             <FormItem>
                               <FormLabel>Full Name</FormLabel>
                               <FormControl>
-                                <Input placeholder="Your full name" {...field} />
+                                <Input placeholder="Your full name" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -189,7 +218,7 @@ const Contact = () => {
                             <FormItem>
                               <FormLabel>Email Address</FormLabel>
                               <FormControl>
-                                <Input type="email" placeholder="your.email@example.com" {...field} />
+                                <Input type="email" placeholder="your.email@example.com" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -205,7 +234,7 @@ const Contact = () => {
                             <FormItem>
                               <FormLabel>Phone Number</FormLabel>
                               <FormControl>
-                                <Input type="tel" placeholder="+91 98765 43210" {...field} />
+                                <Input type="tel" placeholder="+91 98765 43210" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -220,7 +249,7 @@ const Contact = () => {
                             <FormItem>
                               <FormLabel>Subject</FormLabel>
                               <FormControl>
-                                <Input placeholder="What is this about?" {...field} />
+                                <Input placeholder="What is this about?" {...field} disabled={isSubmitting} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -240,12 +269,33 @@ const Contact = () => {
                                 placeholder="Tell us more about your inquiry..."
                                 className="min-h-[120px]"
                                 {...field} 
+                                disabled={isSubmitting}
                               />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
+                      
+                      {submitStatus === "success" && (
+                        <Alert className="bg-green-50 border-green-200">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <AlertTitle className="text-green-800">Message Sent Successfully!</AlertTitle>
+                          <AlertDescription className="text-green-700">
+                            Thank you for reaching out. We'll get back to you soon.
+                          </AlertDescription>
+                        </Alert>
+                      )}
+                      
+                      {submitStatus === "error" && (
+                        <Alert variant="destructive">
+                          <AlertCircle className="h-4 w-4" />
+                          <AlertTitle>Failed to Send Message</AlertTitle>
+                          <AlertDescription>
+                            There was a problem sending your message. Please try again later.
+                          </AlertDescription>
+                        </Alert>
+                      )}
 
                       <Button 
                         type="submit" 
