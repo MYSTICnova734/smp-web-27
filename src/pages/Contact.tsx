@@ -117,8 +117,8 @@ const Contact = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
-          <div className="container mx-auto px-4">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
+          <div className="container mx-auto px-3">
             <div className="inline-flex items-center px-4 py-2 bg-green-100 text-green-600 rounded-full text-sm font-medium mb-6">
               Get In Touch
             </div>
@@ -132,9 +132,9 @@ const Contact = () => {
         </section>
 
         {/* Contact Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <section className="py-10">
+          <div className="container mx-auto px-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Contact Information */}
               <div>
                 <h2 className="text-3xl font-playfair font-bold text-foreground mb-6">
@@ -320,8 +320,8 @@ const Contact = () => {
         </section>
 
         {/* Location Section */}
-        <section className="py-16 bg-accent/20">
-          <div className="container mx-auto px-4">
+        <section className="py-10 bg-accent/20">
+          <div className="container mx-auto px-3">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
                 Our Location
@@ -331,7 +331,7 @@ const Contact = () => {
               </p>
             </div>
             
-            <div className="bg-accent/40 rounded-lg p-8 text-center">
+            <div className="bg-accent/40 rounded-lg p-5 text-center">
               <MapPin className="h-12 w-12 mx-auto mb-4 text-primary" />
               <h3 className="text-xl font-semibold mb-2">Bengaluru Operations</h3>
               <p className="text-muted-foreground mb-4">

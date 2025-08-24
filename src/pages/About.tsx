@@ -1,10 +1,13 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, Users, Target, Award } from "lucide-react";
+import { Heart, Users, Target, Award, Image } from "lucide-react";
 import InstagramScriptLoader from "@/components/InstagramScriptLoader";
+import { cn } from "@/lib/utils";
 
 const About = () => {
+  
   const values = [
     {
       icon: <Heart className="h-8 w-8 text-primary" />,
@@ -30,11 +33,12 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <style dangerouslySetInnerHTML={{ __html: galleryStyles }} />
       <Header />
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
           <div className="container mx-auto px-4">
             <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
               Our Story
@@ -49,9 +53,9 @@ const About = () => {
         </section>
 
         {/* Mission Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
+        <section className="py-10">
+          <div className="container mx-auto px-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-6">
               <div>
                 <h2 className="text-3xl font-playfair font-bold text-foreground mb-6">
                   Our Mission
@@ -76,7 +80,7 @@ const About = () => {
             </div>
             
             {/* Our Impact Section (Moved Below) */}
-            <div className="bg-accent/20 rounded-lg p-8">
+            <div className="bg-accent/20 rounded-lg p-5">
               <h3 className="text-2xl font-semibold mb-4">Our Impact</h3>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 <div className="text-center">
@@ -109,10 +113,10 @@ const About = () => {
         </section>
 
         {/* Values Section */}
-        <section className="py-16 bg-accent/10">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
+        <section className="py-10 bg-accent/10">
+          <div className="container mx-auto px-3">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl font-playfair font-bold text-foreground mb-3">
                 Our Values
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-center px-6">
@@ -137,110 +141,98 @@ const About = () => {
         </section>
 
         {/* Gallery Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
-                Our Journey
+        <section className="py-10">
+          <div className="container mx-auto px-3">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-playfair font-bold text-foreground mb-3">
+                Our <span className="text-primary">Journey</span>
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
                 Moments that define our mission and showcase the impact we've made together.
               </p>
+              <div className="w-24 h-1 bg-primary mx-auto mt-6"></div>
             </div>
             
-            {/* Image and video collage */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {/* Featured image 1 - spans 2 columns */}
-              <div className="md:col-span-2 h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+            {/* Photo Gallery */}
+            <div className="photo-gallery">
+              {/* Featured Team Photo */}
+              <div className="photo-item large">
                 <img 
                   src="/smp_imgs/group-main.jpg" 
-                  alt="Samarpana Group" 
-                  className="w-full h-full object-cover"
+                  alt="Samarpana Team Group Photo" 
+                  loading="lazy"
                 />
               </div>
-
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+              
+              {/* Law Students */}
+              <div className="photo-item tall">
+                <img 
+                  src="/smp_imgs/law-students.png" 
+                  alt="Law Students Group" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* Goats */}
+              <div className="photo-item tall">
+                <img 
+                  src="/smp_imgs/goats.JPG" 
+                  alt="Goats at Samarpana Event" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* Garba Event */}
+              <div className="photo-item">
                 <img 
                   src="/smp_imgs/garba-view.png" 
                   alt="Garba Event" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
-                <img 
-                  src="/smp_imgs/law-students-2.jpg" 
-                  alt="Law Students" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Video 1 */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md">
-                <video 
-                  controls
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/smp_imgs/IMG_1391.MOV" type="video/quicktime" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
-                <img 
-                  src="/smp_imgs/flower-felicite.jpg" 
-                  alt="Flower Felicitation" 
-                  className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
               
-              {/* Featured image 2 - spans 2 columns */}
-              <div className="md:col-span-2 h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
-                <img 
-                  src="/smp_imgs/garba-dj.png" 
-                  alt="Garba DJ Night" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Video 2 */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md">
-                <video 
-                  controls
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/smp_imgs/IMG_1392.MOV" type="video/quicktime" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+              {/* VK Sir Speaking */}
+              <div className="photo-item">
                 <img 
                   src="/smp_imgs/vk-sir-speaking.jpg" 
                   alt="VK Sir Speaking" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
-                <img 
-                  src="/smp_imgs/consult-health.jpg" 
-                  alt="Health Consultation" 
-                  className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
               
-              {/* Regular image */}
-              <div className="h-64 overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
+              {/* Flower Felicitation */}
+              <div className="photo-item">
                 <img 
-                  src="/smp_imgs/family1.jpg" 
-                  alt="Family Support" 
-                  className="w-full h-full object-cover"
+                  src="/smp_imgs/flower-felicite.jpg" 
+                  alt="Flower Felicitation Ceremony" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* VK Sir Sitting */}
+              <div className="photo-item wide">
+                <img 
+                  src="/smp_imgs/vk-sir-sitting.jpg" 
+                  alt="VK Sir at Samarpana Event" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* GJ Audi */}
+              <div className="photo-item wide">
+                <img 
+                  src="/smp_imgs/gjb-audi.jpg" 
+                  alt="GJ Auditorium Event" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* Garba DJ Night */}
+              <div className="photo-item featured">
+                <img 
+                  src="/smp_imgs/garba-dj.png" 
+                  alt="Garba DJ Night" 
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -248,10 +240,10 @@ const About = () => {
         </section>
 
         {/* Featured Instagram Posts Section */}
-        <section className="py-16 bg-accent/10">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
+        <section className="py-10 bg-accent/10">
+          <div className="container mx-auto px-3">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl font-playfair font-bold text-foreground mb-3">
                 Featured Posts
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -351,5 +343,91 @@ const About = () => {
     </div>
   );
 };
+
+// Clean, responsive photo gallery styles
+const galleryStyles = `
+  .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-gap: 20px;
+    grid-auto-rows: 220px;
+    grid-auto-flow: dense;
+    padding: 10px 5px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .photo-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+  }
+  
+  .photo-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+  
+  .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  
+  /* Fix for group-main.jpg to show full image without cropping */
+  .photo-item.large img[src*="group-main.jpg"] {
+    object-fit: contain;
+    background-color: #f9f9f9;
+  }
+  
+  .photo-item:hover img {
+    transform: scale(1.03);
+  }
+  
+  /* Item sizing classes */
+  .photo-item.wide {
+    grid-column: span 2;
+  }
+  
+  .photo-item.tall {
+    grid-row: span 2;
+  }
+  
+  .photo-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .photo-item.featured {
+    grid-column: span 2;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .photo-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-gap: 15px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .photo-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 10px;
+    }
+    
+    .photo-item.wide,
+    .photo-item.tall,
+    .photo-item.large,
+    .photo-item.featured {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+  }
+`;
 
 export default About;

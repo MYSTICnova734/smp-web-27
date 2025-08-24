@@ -156,20 +156,20 @@ const Sponsors = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
-          <div className="container mx-auto px-4">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
+          <div className="container mx-auto px-3">
             <div className="inline-flex items-center px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-sm font-medium mb-6">
               Our Partners
             </div>
             <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
               Our <span className="text-orange-500">Sponsors</span> & <span className="text-green-600">Partners</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
               We are grateful to our sponsors and partners who share our vision of supporting martyr families and making a meaningful impact in their lives.
             </p>
             
             {/* Stats Section */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
                   <Building className="h-8 w-8 text-orange-500 mr-2" />
@@ -203,10 +203,10 @@ const Sponsors = () => {
         </section>
 
         {/* Sponsorship Tiers */}
-        <section className="py-16 bg-accent/5">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-6">
+        <section className="py-10 bg-accent/5">
+          <div className="container mx-auto px-3">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
                 Sponsorship <span className="text-primary">Opportunities</span>
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -214,7 +214,7 @@ const Sponsors = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
               {/* Title Sponsors */}
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
@@ -339,17 +339,17 @@ const Sponsors = () => {
         </section>
 
         {/* Past Sponsors */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-6">
+        <section className="py-10">
+          <div className="container mx-auto px-3">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
                 Our Past <span className="text-primary">Sponsors</span>
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 We are grateful for the continued support of our esteemed sponsors who have helped make our mission possible.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {sponsors.map((sponsor) => (
                 <Card key={sponsor.id} className="group hover:shadow-lg transition-all duration-300">
                   <CardHeader>

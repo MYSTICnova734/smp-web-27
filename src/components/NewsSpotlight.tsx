@@ -42,10 +42,10 @@ const NewsSpotlight = () => {
   ];
 
   return (
-    <section className="py-16 bg-accent/5">
-      <div className="container mx-auto px-4">
+    <section className="py-12 bg-accent/5">
+      <div className="container mx-auto px-3">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +66,7 @@ const NewsSpotlight = () => {
         
 
         {/* News Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {newsItems.map((item, index) => (
             <motion.div
               key={item.id}

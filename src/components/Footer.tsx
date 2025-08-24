@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background py-24">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-16">
+    <footer className="bg-foreground text-background py-12">
+      <div className="container mx-auto px-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Brand */}
           <div className="flex flex-col items-start">
             
@@ -52,7 +52,7 @@ const Footer = () => {
           {/* Social & Newsletter */}
           <div className="md:mr-8">
             <h4 className="font-semibold text-lg mb-6">Follow Us</h4>
-            <div className="flex items-start ml-2 mb-10">
+            <div className="flex items-start ml-2 mb-6">
               <a 
                 href="https://www.instagram.com/samarpana.india" 
                 target="_blank" 
@@ -102,7 +102,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-background/20 mt-20 pt-12 text-center">
+        <div className="border-t border-background/20 mt-10 pt-6 text-center">
           <p className="text-base text-background/70">
             © 2025 Samarpana Initiative. All rights reserved. | Made with ❤️ by Samarpana Tech Team for our heroes.
           </p>

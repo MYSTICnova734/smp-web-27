@@ -67,8 +67,8 @@ const Team = () => {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-20 text-center">
-          <div className="container mx-auto px-4">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
+          <div className="container mx-auto px-3">
             <div className="inline-flex items-center px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium mb-6">
               Meet Our Team
             </div>
@@ -82,9 +82,9 @@ const Team = () => {
         </section>
 
         {/* Team Grid */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <section className="py-10">
+          <div className="container mx-auto px-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {teamMembers.map((member) => (
                 <Card key={member.id} className="group hover:shadow-lg transition-all duration-300 text-center">
                   <CardContent className="p-6">
