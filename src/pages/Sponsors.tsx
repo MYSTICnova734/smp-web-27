@@ -9,7 +9,7 @@ const Sponsors = () => {
     {
       id: 1,
       name: "State Bank of India (SBI)",
-      logo: "https://www.sbi.co.in/documents/16012/1289808/sbi_logo.png",
+      logo: "/logos/sbi.jpg",
       description: "India's largest public sector bank supporting national initiatives and community development.",
       contribution: "Major Banking Partner"
     },
@@ -23,14 +23,14 @@ const Sponsors = () => {
     {
       id: 3,
       name: "Union Bank of India",
-      logo: "https://www.unionbankofindia.co.in/English/Scripts/images/logo.png",
+      logo: "/logos/union-boi.png",
       description: "Leading public sector bank committed to social responsibility and community welfare.",
       contribution: "Financial Services Partner"
     },
     {
       id: 4,
       name: "Yes Bank",
-      logo: "https://www.yesbank.in/assets/images/logo.svg",
+      logo: "/logos/yes-bank.png",
       description: "Progressive private sector bank supporting innovative social initiatives.",
       contribution: "Banking Services Partner"
     },
@@ -44,42 +44,42 @@ const Sponsors = () => {
     {
       id: 6,
       name: "Decathlon India",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Decathlon_Logo.svg/200px-Decathlon_Logo.svg.png",
+      logo: "/logos/decathlon.png",
       description: "Sports retailer promoting fitness and outdoor activities for community wellness.",
       contribution: "Sports & Fitness Partner"
     },
     {
       id: 7,
       name: "Tork Motors",
-      logo: "/placeholder.svg",
+      logo: "/logos/tork-motors.png",
       description: "Electric vehicle manufacturer supporting sustainable transportation solutions.",
       contribution: "Sustainable Mobility Partner"
     },
     {
       id: 8,
       name: "Royal Brothers",
-      logo: "/placeholder.svg",
+      logo: "/logos/royal-brothers.jpeg",
       description: "Bike rental service supporting adventure and mobility for social causes.",
       contribution: "Transportation Partner"
     },
     {
       id: 9,
       name: "Bounce",
-      logo: "/placeholder.svg",
+      logo: "/logos/bounce.png",
       description: "Smart mobility platform providing innovative transportation solutions.",
       contribution: "Smart Mobility Partner"
     },
     {
       id: 10,
       name: "Celio",
-      logo: "/placeholder.svg",
+      logo: "/logos/celio.png",
       description: "French fashion brand supporting style and elegance in community events.",
       contribution: "Fashion Partner"
     },
     {
       id: 11,
       name: "Peter England",
-      logo: "/placeholder.svg",
+      logo: "/logos/peter-england.png",
       description: "Leading menswear brand supporting professional and formal attire needs.",
       contribution: "Apparel Partner"
     },
@@ -114,7 +114,7 @@ const Sponsors = () => {
     {
       id: 16,
       name: "ELV Projects",
-      logo: "/placeholder.svg",
+      logo: "/logos/elv-projects.png",
       description: "Project management company supporting infrastructure and development initiatives.",
       contribution: "Infrastructure Partner"
     },
@@ -142,7 +142,7 @@ const Sponsors = () => {
     {
       id: 20,
       name: "Track and Trail",
-      logo: "/placeholder.svg",
+      logo: "/logos/track-and-trail.png",
       description: "Adventure and outdoor activity organizer supporting active lifestyle initiatives.",
       contribution: "Adventure Partner"
     }
