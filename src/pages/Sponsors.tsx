@@ -202,142 +202,6 @@ const Sponsors = () => {
           </div>
         </section>
 
-        {/* Sponsorship Tiers */}
-        <section className="py-10 bg-accent/5">
-          <div className="container mx-auto px-3">
-            <div className="text-center mb-6">
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
-                Sponsorship <span className="text-primary">Opportunities</span>
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Join us in making a difference. Choose the sponsorship tier that best aligns with your organization's goals.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-              {/* Title Sponsors */}
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
-                <Card className="relative bg-orange-500 h-full border-2 border-white">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-white">Title Sponsors</CardTitle>
-                    <CardDescription className="text-white/90 space-y-4">
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Platinum Sponsor benefits + Announcements on, before, and after all events (20+ events)</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Company choice of branding items like balloon arches, etc around campus</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Print media presence</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Logo and name prominently displayed on jerseys, alongside the Samarpana logo on all merchandise</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Company name on all forms of digital and offline marketing and campaigning</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Any 5 free marathon tickets</span>
-                      </p>
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </div>
-
-              {/* Platinum Sponsors */}
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
-                <Card className="relative bg-white border-2 border-orange-500 h-full">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-orange-600">Platinum Sponsors</CardTitle>
-                    <CardDescription className="text-gray-600 space-y-4">
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Gold Sponsor benefits + Announcements during flash mobs, marketing and campaigning events</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Announcements during selected events, the felicitation, and the marathon</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Company name on jerseys and other merchandise</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Logo on tickets issued and event certificates</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Logo placed on standee at campus entrance</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Any 3 free marathon tickets</span>
-                      </p>
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </div>
-
-              {/* Gold Sponsors */}
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
-                <Card className="relative bg-orange-500 h-full border-2 border-white">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-white">Gold Sponsors</CardTitle>
-                    <CardDescription className="text-white/90 space-y-4">
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Silver sponsor benefits + Standee on main stage and other locations</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Conduct customized promotional events in the student Lounge Stall space in a high-crowd area</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Logo on event certificates</span>
-                      </p>
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </div>
-
-              {/* Silver Sponsors */}
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
-                <Card className="relative bg-white border-2 border-orange-500 h-full">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-orange-600">Silver Sponsors</CardTitle>
-                    <CardDescription className="text-gray-600 space-y-4">
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>All sponsorship benefits PLUS standees in high-crowd areas</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Logos on all event-related notifications on the PES app, visible to over 16,000 students</span>
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Placement of a standee in the student lounge</span>
-                      </p>
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Past Sponsors */}
         <section className="py-10">
           <div className="container mx-auto px-3">
@@ -384,24 +248,22 @@ const Sponsors = () => {
           </div>
         </section>
 
-        {/* Spacer - Removed Get in Touch Section */}
-
-        {/* Call to Action */}
+        {/* Call to Action - Link to Join Us */}
         <section className="py-16">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
-              Become a Sponsor
+              Want to Become a Sponsor?
             </h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
               Partner with us to make a meaningful impact in supporting the families of our brave martyrs who sacrificed everything for our nation.
             </p>
             <div className="flex justify-center">
               <a 
-                href="/contact" 
+                href="/joinus" 
                 className="bg-primary text-primary-foreground px-6 py-3 rounded-md hover:bg-primary/90 transition-colors font-medium inline-flex items-center justify-center gap-2"
               >
-                <Phone className="h-4 w-4" />
-                Contact Us
+                <Star className="h-4 w-4" />
+                Learn How to Join Us
               </a>
             </div>
           </div>
