@@ -39,7 +39,7 @@ const Contact = () => {
     setSubmitStatus("idle");
     
     try {
-      const response = await fetch("https://formspree.io/f/mrbazpyr", {
+      const response = await fetch("https://formspree.io/f/mldwrkya", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
