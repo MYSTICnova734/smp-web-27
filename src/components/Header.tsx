@@ -10,7 +10,7 @@ const Header = () => {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Events", href: "/events" },
-    { name: "Team", href: "/team" },
+    // { name: "Team", href: "/team" },
     { name: "Sponsors", href: "/sponsors" },
     { name: "Contact", href: "/contact" },
   ];

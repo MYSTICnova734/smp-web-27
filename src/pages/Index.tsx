@@ -31,7 +31,7 @@ const Index = () => {
           <Header />
           <Hero />
           <About />
-          <NewsSpotlight />
+          {/* <NewsSpotlight /> */}
           <Footer />
           <SocialPopup delay={3000} />
         </div>
