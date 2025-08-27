@@ -10,7 +10,6 @@ type ContactInfo = {
   name: string;
   role: string;
   phone: string;
-  email: string;
 };
 
 const JoinUs = () => {
@@ -20,28 +19,24 @@ const JoinUs = () => {
   // Contact information array
   const contacts: ContactInfo[] = [
     {
-      name: "Rahul Kumar",
-      role: "Sponsorship Head",
-      phone: "+91 98765 43210",
-      email: "sponsorship@samarpana.co.in"
+      name: "Architha H",
+      role: "Sponsorship Contact",
+      phone: "+91 78926 73399"
     },
     {
-      name: "Priya Singh",
-      role: "Co-Sponsorship Head",
-      phone: "+91 98765 43211",
-      email: "cosponsor@samarpana.co.in"
+      name: "Krupa Jadhav",
+      role: "Sponsorship Contact",
+      phone: "+91 86608 16801"
     },
     {
-      name: "Aditya Sharma",
-      role: "Marketing Lead",
-      phone: "+91 98765 43212",
-      email: "marketing@samarpana.co.in"
+      name: "Rohan",
+      role: "Sponsorship Contact",
+      phone: "+91 63607 38746"
     },
     {
-      name: "Neha Patel",
-      role: "Event Coordinator",
-      phone: "+91 98765 43213",
-      email: "events@samarpana.co.in"
+      name: "Shashwat",
+      role: "Sponsorship Contact",
+      phone: "+91 97413 99540"
     }
   ];
 
@@ -257,28 +252,7 @@ const JoinUs = () => {
                       </button>
                     </div>
 
-                    {/* Email */}
-                    <div className="flex items-center justify-between group">
-                      <div className="flex items-center gap-2">
-                        <Mail className="h-4 w-4 text-primary" />
-                        <a
-                          href={`mailto:${contact.email}`}
-                          className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {contact.email}
-                        </a>
-                      </div>
-                      <button
-                        onClick={() => handleCopy(contact.email, 'email')}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        {copiedId === `email-${contact.email}` ? (
-                          <Check className="h-4 w-4 text-green-500" />
-                        ) : (
-                          <Copy className="h-4 w-4 text-muted-foreground hover:text-primary" />
-                        )}
-                      </button>
-                    </div>
+                    {/* Email removed */}
                   </div>
                 </div>
               ))}

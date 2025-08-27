@@ -227,11 +227,13 @@ const About = () => {
                 />
               </div>
               
-              {/* Garba DJ Night */}
-              <div className="photo-item featured">
+              
+
+              {/* Garba 2 */}
+              <div className="photo-item">
                 <img 
-                  src="/smp_imgs/garba-dj.png" 
-                  alt="Garba DJ Night" 
+                  src="/smp_imgs/garba-2.png" 
+                  alt="Garba Event 2" 
                   loading="lazy"
                 />
               </div>
