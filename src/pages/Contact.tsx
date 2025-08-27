@@ -98,12 +98,6 @@ const Contact = () => {
       action: "tel:+918884200028"
     },
     {
-      icon: <Phone className="h-6 w-6" />,
-      title: "Rohan",
-      details: "+91 63607 38746", 
-      action: "tel:+916360738746"
-    },
-    {
       icon: <MapPin className="h-6 w-6" />,
       title: "Visit Us",
       details: "Bengaluru, Karnataka, India",
