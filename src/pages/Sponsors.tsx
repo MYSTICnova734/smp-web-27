@@ -86,28 +86,28 @@ const Sponsors = () => {
     {
       id: 12,
       name: "Cornitos",
-      logo: "/placeholder.svg",
+      logo: "/logos/Cornitos_Logo.jpg",
       description: "Premium snack brand supporting healthy eating and community gatherings.",
       contribution: "Food Partner"
     },
     {
       id: 13,
       name: "Soulfull",
-      logo: "/placeholder.svg",
+      logo: "/logos/soulfull_logo.webp",
       description: "Healthy snack brand promoting wellness and nutrition in communities.",
       contribution: "Nutrition Partner"
     },
     {
       id: 14,
       name: "Unibic",
-      logo: "/placeholder.svg",
+      logo: "/logos/unibic_logo.png",
       description: "Premium cookie brand supporting sweet moments in community celebrations.",
       contribution: "Confectionery Partner"
     },
     {
       id: 15,
       name: "Fever 104 FM",
-      logo: "/placeholder.svg",
+      logo: "/logos/fever-fm.jpg",
       description: "Popular radio station promoting awareness and entertainment for social causes.",
       contribution: "Media Partner"
     },
@@ -121,14 +121,14 @@ const Sponsors = () => {
     {
       id: 17,
       name: "Excel Care Hospital",
-      logo: "/placeholder.svg",
+      logo: "/logos/excelcare_logo.png",
       description: "Healthcare provider supporting medical assistance and community health programs.",
       contribution: "Healthcare Partner"
     },
     {
       id: 18,
       name: "AV Multispeciality Hospital",
-      logo: "/placeholder.svg",
+      logo: "/logos/av_logo.png",
       description: "Multispeciality hospital providing comprehensive healthcare support.",
       contribution: "Medical Partner"
     },
