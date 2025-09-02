@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background py-12">
+    <footer className="bg-navy text-background py-12">
       <div className="container mx-auto px-3">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Brand */}

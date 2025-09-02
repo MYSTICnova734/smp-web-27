@@ -30,6 +30,9 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        navy: {
+          DEFAULT: '#00004d',  // Very dark navy blue
+        }
       },
       keyframes: {
         gradient: {
