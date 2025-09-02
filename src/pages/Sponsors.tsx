@@ -154,7 +154,7 @@ const Sponsors = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-20">
+    <main className="container mx-auto px-4 md:px-6 py-24">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
           <div className="container mx-auto px-3">
