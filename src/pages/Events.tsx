@@ -85,6 +85,18 @@ const Events = () => {
                         alt="Veeron Ki Rakhi" 
                         className="w-full h-full object-cover"
                       />
+                    ) : event.title === "Donation Drive" ? (
+                      <img 
+                        src="/smp_imgs/donation-drive.jpg" 
+                        alt="Donation Drive" 
+                        className="w-full h-full object-cover"
+                      />
+                    ) : event.title === "Independence Day Celebration" ? (
+                      <img 
+                        src="/smp_imgs/independence-day.JPG" 
+                        alt="Independence Day" 
+                        className="w-full h-full object-cover"
+                      />
                     ) : (
                       <div className="text-center p-6">
                         <ImageIcon className="h-16 w-16 mx-auto text-muted-foreground/40 mb-4" />

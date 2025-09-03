@@ -10,9 +10,47 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/lib/supabase";
-import type { RecruitmentForm } from "@/types/recruitment";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+
+// Define the form interface directly in this file
+interface RecruitmentForm {
+  name: string;
+  srn: string;
+  contact_no: string;
+  email: string;
+  department: string;
+  year_semester: string;
+  is_hostellite: string;
+  domain_preference_1: string;
+  domain_preference_2: string;
+  domain_reason: string;
+  domain_knowledge: string;
+  domain_experience: string;
+  experience_details?: string;
+  
+  // Design domain specific fields
+  design_club_experience?: string;
+  design_hours_per_day?: string;
+  design_software_photoshop?: boolean;
+  design_software_illustrator?: boolean;
+  design_software_procreate?: boolean;
+  design_software_figma?: boolean;
+  design_software_other?: string;
+  design_time_pressure?: string;
+  design_group_coordination?: string;
+  
+  // Operations domain specific fields
+  operations_offering?: string;
+  operations_previous_experience?: string;
+  operations_residence_distance?: string;
+  
+  // Videography & Video Editing domain specific fields
+  videography_subdomain?: string;
+  
+  // Hospitality domain specific fields
+  hospitality_vehicle?: string;
+}
 
 // Validation schema
 const formSchema = z.object({
@@ -30,11 +68,35 @@ const formSchema = z.object({
       const num = parseInt(val);
       return num >= 1 && num <= 8;
     }, "Please enter a semester between 1-8"),
-  domain: z.string().min(1, "Please select a domain"),
-  domain_reason: z.string().min(1, "Please explain why you chose this domain"),
+  is_hostellite: z.string().min(1, "Please select yes or no"),
+  domain_preference_1: z.string().min(1, "Please select your first domain preference"),
+  domain_preference_2: z.string().optional(), // Making second preference optional
+  domain_reason: z.string().min(1, "Please explain why you chose these domains"),
   domain_knowledge: z.string().min(1, "Please describe your domain knowledge"),
   domain_experience: z.string().min(1, "Please select yes or no"),
-  experience_details: z.string().optional()
+  experience_details: z.string().optional(),
+  
+  // Design domain specific questions
+  design_club_experience: z.string().optional(),
+  design_hours_per_day: z.string().optional(),
+  design_software_photoshop: z.boolean().optional(),
+  design_software_illustrator: z.boolean().optional(),
+  design_software_procreate: z.boolean().optional(),
+  design_software_figma: z.boolean().optional(),
+  design_software_other: z.string().optional(),
+  design_time_pressure: z.string().optional(),
+  design_group_coordination: z.string().optional(),
+  
+  // Operations domain specific questions
+  operations_offering: z.string().optional(),
+  operations_previous_experience: z.string().optional(),
+  operations_residence_distance: z.string().optional(),
+  
+  // Videography & Video Editing domain specific questions
+  videography_subdomain: z.string().optional(),
+  
+  // Hospitality domain specific questions
+  hospitality_vehicle: z.string().optional(),
 }).refine(
   (data) => {
     if (data.domain_experience === "Yes") {
@@ -45,6 +107,51 @@ const formSchema = z.object({
   {
     message: "Please provide details about your experience",
     path: ["experience_details"]
+  }
+).refine(
+  (data) => {
+    // Only compare if second preference is provided
+    if (data.domain_preference_2 && data.domain_preference_2.trim() !== "") {
+      return data.domain_preference_1 !== data.domain_preference_2;
+    }
+    return true;
+  },
+  {
+    message: "First and second preferences must be different",
+    path: ["domain_preference_2"]
+  }
+).refine(
+  (data) => {
+    // Validate Design domain fields if Design is selected as first preference
+    if (data.domain_preference_1 === "Design") {
+      if (!data.design_club_experience) return false;
+      if (!data.design_hours_per_day) return false;
+      if (!data.design_time_pressure) return false;
+      if (!data.design_group_coordination) return false;
+    }
+    
+    // Validate Operations domain fields if Operations is selected as first preference
+    if (data.domain_preference_1 === "Operations") {
+      if (!data.operations_offering) return false;
+      if (!data.operations_previous_experience) return false;
+      if (!data.operations_residence_distance) return false;
+    }
+    
+    // Validate Videography & Video Editing domain fields
+    if (data.domain_preference_1 === "Videography & Video Editing") {
+      if (!data.videography_subdomain) return false;
+    }
+    
+    // Validate Hospitality domain fields
+    if (data.domain_preference_1 === "Hospitality") {
+      if (!data.hospitality_vehicle) return false;
+    }
+    
+    return true;
+  },
+  {
+    message: "Please complete all required fields for your selected domain",
+    path: ["domain_preference_1"]
   }
 );
 
@@ -77,11 +184,31 @@ const Recruitments = () => {
       email: "",
       department: "",
       year_semester: "",
-      domain: "",
+      is_hostellite: "",
+      domain_preference_1: "",
+      domain_preference_2: "",
       domain_reason: "",
       domain_knowledge: "",
       domain_experience: "No",
       experience_details: "",
+      // Design domain specific fields
+      design_club_experience: "",
+      design_hours_per_day: "",
+      design_software_photoshop: false,
+      design_software_illustrator: false,
+      design_software_procreate: false,
+      design_software_figma: false,
+      design_software_other: "",
+      design_time_pressure: "",
+      design_group_coordination: "",
+      // Operations domain specific fields
+      operations_offering: "",
+      operations_previous_experience: "",
+      operations_residence_distance: "",
+      // Videography & Video Editing domain specific fields
+      videography_subdomain: "",
+      // Hospitality domain specific fields
+      hospitality_vehicle: "",
     },
     resolver: zodResolver(formSchema)
   });
@@ -260,56 +387,120 @@ const Recruitments = () => {
 
                   <FormField
                     control={form.control}
-                    name="domain"
+                    name="is_hostellite"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="space-y-2 pb-4">
                         <FormLabel className="text-base font-medium">
-                          Domain to Apply <span className="text-destructive">*</span>
+                          Are you a hostellite? <span className="text-destructive">*</span>
                         </FormLabel>
-                        <Select 
-                          onValueChange={field.onChange} 
-                          defaultValue={field.value}
-                        >
-                          <FormControl>
-                            <SelectTrigger className="h-12 bg-white/50 backdrop-blur-sm border-muted-foreground/20 
-                              transition-all duration-200 focus:ring-2 focus:ring-primary/20 focus:border-primary">
-                              <SelectValue placeholder="Select a domain" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent className="max-h-[300px] bg-white/95 backdrop-blur-xl">
-                            {domains.map((domain) => (
-                              <SelectItem 
-                                key={domain} 
-                                value={domain}
-                                className="hover:bg-primary/5 cursor-pointer transition-colors"
-                              >
-                                {domain}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
+                        <div className="flex items-center gap-8">
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="radio"
+                              id="hostellite-yes"
+                              value="Yes"
+                              checked={field.value === "Yes"}
+                              onChange={() => field.onChange("Yes")}
+                              className="w-4 h-4 text-primary"
+                            />
+                            <label htmlFor="hostellite-yes" className="cursor-pointer">Yes</label>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="radio"
+                              id="hostellite-no"
+                              value="No"
+                              checked={field.value === "No"}
+                              onChange={() => field.onChange("No")}
+                              className="w-4 h-4 text-primary"
+                            />
+                            <label htmlFor="hostellite-no" className="cursor-pointer">No</label>
+                          </div>
+                        </div>
                         <FormMessage className="text-sm" />
                       </FormItem>
                     )}
                   />
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <FormField
+                      control={form.control}
+                      name="domain_preference_1"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-base font-medium">
+                            Preference 1 <span className="text-destructive">*</span>
+                          </FormLabel>
+                          <Select 
+                            onValueChange={field.onChange} 
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger className="h-12 bg-white/50 backdrop-blur-sm border-muted-foreground/20 
+                                transition-all duration-200 focus:ring-2 focus:ring-primary/20 focus:border-primary">
+                                <SelectValue placeholder="Select your first preference" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="max-h-[300px] bg-white/95 backdrop-blur-xl">
+                              {domains.map((domain) => (
+                                <SelectItem 
+                                  key={domain} 
+                                  value={domain}
+                                  className="hover:bg-primary/5 cursor-pointer transition-colors"
+                                >
+                                  {domain}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage className="text-sm" />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="domain_preference_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-base font-medium">
+                            Preference 2 <span className="text-muted-foreground">(optional)</span>
+                          </FormLabel>
+                          <Select 
+                            onValueChange={field.onChange} 
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger className="h-12 bg-white/50 backdrop-blur-sm border-muted-foreground/20 
+                                transition-all duration-200 focus:ring-2 focus:ring-primary/20 focus:border-primary">
+                                <SelectValue placeholder="Select your second preference" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="max-h-[300px] bg-white/95 backdrop-blur-xl">
+                              {domains.map((domain) => (
+                                <SelectItem 
+                                  key={domain} 
+                                  value={domain}
+                                  className="hover:bg-primary/5 cursor-pointer transition-colors"
+                                >
+                                  {domain}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage className="text-sm" />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
 
                   <FormField
                     control={form.control}
                     name="domain_reason"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-base font-medium">
-                          Why this domain? <span className="text-destructive">*</span>
-                        </FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Tell us why you're interested in this domain"
-                            className="min-h-[150px] bg-white/50 backdrop-blur-sm border-muted-foreground/20 
-                              resize-none transition-all duration-200 focus:ring-2 focus:ring-primary/20 
-                              focus:border-primary"
-                            {...field}
-                          />
-                        </FormControl>
+                        
+                       
                         <FormMessage className="text-sm" />
                       </FormItem>
                     )}
@@ -376,6 +567,495 @@ const Recruitments = () => {
                         </FormItem>
                       )}
                     />
+                  )}
+
+                  {/* Domain-specific questions based on preferences */}
+                  {form.watch("domain_preference_1") && (
+                    <div className="border-t border-muted-foreground/10 pt-8 mt-8">
+                      <h3 className="text-xl font-playfair mb-6">Domain-Specific Questions</h3>
+                      <p className="text-muted-foreground mb-6">
+                        Please answer these questions specific to your domain preferences
+                      </p>
+                      
+                      {/* Design Domain Specific Questions */}
+                      {form.watch("domain_preference_1") === "Design" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Are you or have you been a part of any other club or college event?</h4>
+                            <div className="flex items-center gap-8">
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-club-yes"
+                                  name="design_club_experience"
+                                  value="Yes"
+                                  checked={form.watch("design_club_experience") === "Yes"}
+                                  onChange={() => form.setValue("design_club_experience", "Yes")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-club-yes" className="cursor-pointer">Yes</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-club-no"
+                                  name="design_club_experience"
+                                  value="No"
+                                  checked={form.watch("design_club_experience") === "No"}
+                                  onChange={() => form.setValue("design_club_experience", "No")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-club-no" className="cursor-pointer">No</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">How many hours will you be able to spend on Samarpana per day?</h4>
+                            <div className="flex flex-wrap items-center gap-8">
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-hours-1"
+                                  name="design_hours_per_day"
+                                  value="1 hour"
+                                  checked={form.watch("design_hours_per_day") === "1 hour"}
+                                  onChange={() => form.setValue("design_hours_per_day", "1 hour")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-hours-1" className="cursor-pointer">1 hour</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-hours-2"
+                                  name="design_hours_per_day"
+                                  value="2 hours"
+                                  checked={form.watch("design_hours_per_day") === "2 hours"}
+                                  onChange={() => form.setValue("design_hours_per_day", "2 hours")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-hours-2" className="cursor-pointer">2 hours</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-hours-2plus"
+                                  name="design_hours_per_day"
+                                  value="2+ hours"
+                                  checked={form.watch("design_hours_per_day") === "2+ hours"}
+                                  onChange={() => form.setValue("design_hours_per_day", "2+ hours")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-hours-2plus" className="cursor-pointer">2+ hours</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What software do you know?</h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  id="design-software-photoshop"
+                                  name="design_software_photoshop"
+                                  checked={form.watch("design_software_photoshop")}
+                                  onChange={() => form.setValue("design_software_photoshop", !form.watch("design_software_photoshop"))}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-software-photoshop" className="cursor-pointer">Photoshop</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  id="design-software-illustrator"
+                                  name="design_software_illustrator"
+                                  checked={form.watch("design_software_illustrator")}
+                                  onChange={() => form.setValue("design_software_illustrator", !form.watch("design_software_illustrator"))}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-software-illustrator" className="cursor-pointer">Illustrator</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  id="design-software-procreate"
+                                  name="design_software_procreate"
+                                  checked={form.watch("design_software_procreate")}
+                                  onChange={() => form.setValue("design_software_procreate", !form.watch("design_software_procreate"))}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-software-procreate" className="cursor-pointer">Procreate</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="checkbox"
+                                  id="design-software-figma"
+                                  name="design_software_figma"
+                                  checked={form.watch("design_software_figma")}
+                                  onChange={() => form.setValue("design_software_figma", !form.watch("design_software_figma"))}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-software-figma" className="cursor-pointer">Figma</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">If you were put under a time crunch and asked to give us deliverables in a hurry, would you be able to handle the pressure?</h4>
+                            <div className="flex items-center gap-8">
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-pressure-yes"
+                                  name="design_time_pressure"
+                                  value="Yes"
+                                  checked={form.watch("design_time_pressure") === "Yes"}
+                                  onChange={() => form.setValue("design_time_pressure", "Yes")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-pressure-yes" className="cursor-pointer">Yes</label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  id="design-pressure-no"
+                                  name="design_time_pressure"
+                                  value="No"
+                                  checked={form.watch("design_time_pressure") === "No"}
+                                  onChange={() => form.setValue("design_time_pressure", "No")}
+                                  className="w-4 h-4 text-primary"
+                                />
+                                <label htmlFor="design-pressure-no" className="cursor-pointer">No</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">How well do you think you cope with group activities and coordination in general while working on something collectively?</h4>
+                            <Textarea 
+                              placeholder="Describe your experience with group coordination"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("design_group_coordination") || ""}
+                              onChange={(e) => form.setValue("design_group_coordination", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* No specific questions for Disco domain */}
+                      {form.watch("domain_preference_1") === "Disco" && (
+                        <div className="space-y-4">
+                          <p>There are no specific additional questions for the Disco domain.</p>
+                        </div>
+                      )}
+                      
+                      {/* Operations domain specific questions */}
+                      {form.watch("domain_preference_1") === "Operations" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What can you offer to Operations domain?</h4>
+                            <Textarea 
+                              placeholder="Describe what skills and qualities you can bring to the Operations domain"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_offering") || ""}
+                              onChange={(e) => form.setValue("operations_offering", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Have you been a part of operations domain before?</h4>
+                            <Textarea 
+                              placeholder="Describe your previous experience in operations, if any"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_previous_experience") || ""}
+                              onChange={(e) => form.setValue("operations_previous_experience", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">How far away from college do you reside?</h4>
+                            <Textarea 
+                              placeholder="Describe your residence location and distance from college"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_residence_distance") || ""}
+                              onChange={(e) => form.setValue("operations_residence_distance", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Videography & Video Editing domain specific questions */}
+                      {form.watch("domain_preference_1") === "Videography & Video Editing" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What sub-domain of media do you want to be a part of? (content writing/videography/video editing/photography)</h4>
+                            <Textarea 
+                              placeholder="Specify your preferred sub-domain and explain why"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("videography_subdomain") || ""}
+                              onChange={(e) => form.setValue("videography_subdomain", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Hospitality domain specific questions */}
+                      {form.watch("domain_preference_1") === "Hospitality" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Do you have a two-wheeler or a four-wheeler?</h4>
+                            <Textarea 
+                              placeholder="Provide details about any vehicle you have access to"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("hospitality_vehicle") || ""}
+                              onChange={(e) => form.setValue("hospitality_vehicle", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Army Permissions: Additional Question */}
+                      {form.watch("domain_preference_1") === "Army Permissions" && (
+                        <div className="space-y-4">
+                          <FormField
+                            control={form.control}
+                            name="army_contacts"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Do you have contacts of army officers? If yes, how many and what are the ranks of the officers?</FormLabel>
+                                <FormControl>
+                                  <Textarea 
+                                    placeholder="Provide details about the number of contacts and their ranks"
+                                    className="min-h-[120px] resize-none"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
+                      )}
+                      
+                      {/* Placeholder for other domains */}
+                      {!["Design", "Disco", "Operations", "Videography & Video Editing", "Hospitality"].includes(form.watch("domain_preference_1")) && form.watch("domain_preference_1") && (
+                        <div className="space-y-4">
+                          <p>Domain-specific questions will appear here based on your selection.</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Preference 2: What do you know about this domain? */}
+                  {form.watch("domain_preference_2") && (
+                    <FormField
+                      control={form.control}
+                      name="domain_knowledge_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>What do you know about this domain? (Second Preference) <span className="text-destructive">*</span></FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Describe your knowledge of this domain (Second Preference)"
+                              className="min-h-[120px] resize-none"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+
+                  {/* Preference 2: Do you have any experience in this domain? */}
+                  {form.watch("domain_preference_2") && (
+                    <FormField
+                      control={form.control}
+                      name="domain_experience_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Do you have any experience in this domain? (Second Preference) <span className="text-destructive">*</span></FormLabel>
+                          <Select 
+                            onValueChange={field.onChange} 
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select yes/no" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="Yes">Yes</SelectItem>
+                              <SelectItem value="No">No</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+
+                  {/* Preference 2: Describe your experience if "Yes" */}
+                  {form.watch("domain_experience_2") === "Yes" && (
+                    <FormField
+                      control={form.control}
+                      name="experience_details_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Please describe your experience (Second Preference)</FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Tell us about your experience in this domain (Second Preference)"
+                              className="min-h-[120px] resize-none"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+
+                  {/* Domain-Specific Questions for Preference 2 */}
+                  {form.watch("domain_preference_2") && (
+                    <div className="border-t border-muted-foreground/10 pt-8 mt-8">
+                      <h3 className="text-xl font-playfair mb-6">Domain-Specific Questions (Second Preference)</h3>
+                      <p className="text-muted-foreground mb-6">
+                        Please answer these questions specific to your second domain preference
+                      </p>
+
+                      {/* Design Domain Specific Questions */}
+                      {form.watch("domain_preference_2") === "Design" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What software tools do you use for design? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="List the design software and tools you're proficient with (e.g., Photoshop, Illustrator, Figma, Canva, etc.)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("design_software_2") || ""}
+                              onChange={(e) => form.setValue("design_software_2", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What is your strongest design skill? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Describe your strongest design capability (e.g., logo design, social media graphics, UI/UX, branding, etc.)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("design_skill_2") || ""}
+                              onChange={(e) => form.setValue("design_skill_2", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Do you have a portfolio? If yes, share the link. (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Share links to your portfolio, Behance, Dribbble, or examples of your work"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("design_portfolio_2") || ""}
+                              onChange={(e) => form.setValue("design_portfolio_2", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Operations domain specific questions */}
+                      {form.watch("domain_preference_2") === "Operations" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What can you offer to Operations domain? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Describe what skills and qualities you can bring to the Operations domain (Second Preference)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_offering_2") || ""}
+                              onChange={(e) => form.setValue("operations_offering_2", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Have you been a part of operations domain before? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Describe your previous experience in operations, if any (Second Preference)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_previous_experience_2") || ""}
+                              onChange={(e) => form.setValue("operations_previous_experience_2", e.target.value)}
+                            />
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium">How far away from college do you reside? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Describe your residence location and distance from college (Second Preference)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("operations_residence_distance_2") || ""}
+                              onChange={(e) => form.setValue("operations_residence_distance_2", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Videography & Video Editing domain specific questions */}
+                      {form.watch("domain_preference_2") === "Videography & Video Editing" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">What sub-domain of media do you want to be a part of? (content writing/videography/video editing/photography) (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Specify your preferred sub-domain and explain why (Second Preference)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("videography_subdomain_2") || ""}
+                              onChange={(e) => form.setValue("videography_subdomain_2", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Hospitality domain specific questions */}
+                      {form.watch("domain_preference_2") === "Hospitality" && (
+                        <div className="space-y-8">
+                          <div className="space-y-4">
+                            <h4 className="font-medium">Do you have a two-wheeler or a four-wheeler? (Second Preference)</h4>
+                            <Textarea 
+                              placeholder="Provide details about any vehicle you have access to (Second Preference)"
+                              className="min-h-[120px] resize-none bg-white/50 backdrop-blur-sm border-muted-foreground/20"
+                              value={form.watch("hospitality_vehicle_2") || ""}
+                              onChange={(e) => form.setValue("hospitality_vehicle_2", e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Army Permissions: Additional Question */}
+                      {form.watch("domain_preference_2") === "Army Permissions" && (
+                        <div className="space-y-4">
+                          <FormField
+                            control={form.control}
+                            name="army_contacts_2"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Do you have contacts of army officers? If yes, how many and what are the ranks of the officers? (Second Preference)</FormLabel>
+                                <FormControl>
+                                  <Textarea 
+                                    placeholder="Provide details about the number of contacts and their ranks (Second Preference)"
+                                    className="min-h-[120px] resize-none"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
+                      )}
+                      
+                      {/* Placeholder for other domains */}
+                      {!["Design", "Disco", "Operations", "Videography & Video Editing", "Hospitality"].includes(form.watch("domain_preference_2")) && form.watch("domain_preference_2") && (
+                        <div className="space-y-4">
+                          <p>Domain-specific questions will appear here based on your selection.</p>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   <Button 

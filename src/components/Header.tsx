@@ -18,10 +18,10 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-3">
-        <div className="flex items-center h-16">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="w-32">
+          <div className="w-28 sm:w-32 flex-shrink-0">
             <AnimatedLogo size="xl" showText={false} />
           </div>
 
@@ -40,7 +40,7 @@ const Header = () => {
           </nav>
 
           {/* PES Logo */}
-          <div className="hidden md:flex items-center w-32">
+          <div className="hidden md:flex items-center w-32 justify-end">
             <a 
               href="https://pes.edu" 
               target="_blank" 
@@ -59,7 +59,7 @@ const Header = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="md:hidden"
+            className="md:hidden flex-shrink-0"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -72,19 +72,51 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm animate-slide-down">
-            <nav className="py-4 space-y-2">
+          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm animate-slide-down fixed w-full left-0 right-0">
+            <nav className="py-4 space-y-1">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block px-4 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent transition-colors duration-200"
+                  className="block px-4 py-3 text-base font-medium text-foreground hover:text-primary hover:bg-accent/50 transition-colors duration-200 text-center"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </a>
               ))}
+              {/* PES Logo for mobile */}
+              <div className="px-4 py-2 mt-4 border-t border-border/50">
+                <a 
+                  href="https://pes.edu" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 hover:opacity-80 transition-opacity"
+                >
+                  <img 
+                    src="/pesu-emailer-logo.png" 
+                    alt="PES University Logo" 
+                    className="w-8 h-8 object-contain"
+                  />
+                  <span className="text-sm text-muted-foreground">PES University</span>
+                </a>
+              </div>
             </nav>
+            
+            {/* Mobile PES Logo */}
+            <div className="flex justify-center py-3 border-t border-border">
+              <a 
+                href="https://pes.edu" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:opacity-80 transition-opacity"
+              >
+                <img 
+                  src="/pesu-emailer-logo.png" 
+                  alt="PES University Logo" 
+                  className="w-16 h-16 object-contain"
+                />
+              </a>
+            </div>
           </div>
         )}
       </div>
