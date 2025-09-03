@@ -1,6 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL || '',
-  import.meta.env.VITE_SUPABASE_ANON_KEY || ''
-);
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+// Create a mock client if environment variables are not available
+export const supabase = supabaseUrl && supabaseAnonKey 
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : {
+      from: () => ({
+        insert: () => ({ error: new Error('Supabase not configured') }),
+        select: () => ({ error: new Error('Supabase not configured') }),
+        update: () => ({ error: new Error('Supabase not configured') }),
+        delete: () => ({ error: new Error('Supabase not configured') })
+      })
+    } as any;
