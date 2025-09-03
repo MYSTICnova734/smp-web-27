@@ -836,6 +836,7 @@ const Recruitments = () => {
                               onChange={(e) => form.setValue("operations_residence_distance", e.target.value)}
                             />
                           </div>
+                          
                         </div>
                       )}
                       
