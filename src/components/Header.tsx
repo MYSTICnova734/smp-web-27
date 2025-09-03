@@ -72,19 +72,35 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm animate-slide-down">
-            <nav className="py-4 space-y-2">
+          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm animate-slide-down fixed w-full left-0 right-0">
+            <nav className="py-4 space-y-1">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block px-4 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent transition-colors duration-200"
+                  className="block px-4 py-3 text-base font-medium text-foreground hover:text-primary hover:bg-accent/50 transition-colors duration-200 text-center"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </a>
               ))}
             </nav>
+            
+            {/* Mobile PES Logo */}
+            <div className="flex justify-center py-3 border-t border-border">
+              <a 
+                href="https://pes.edu" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:opacity-80 transition-opacity"
+              >
+                <img 
+                  src="/pesu-emailer-logo.png" 
+                  alt="PES University Logo" 
+                  className="w-16 h-16 object-contain"
+                />
+              </a>
+            </div>
           </div>
         )}
       </div>
