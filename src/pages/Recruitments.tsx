@@ -499,18 +499,8 @@ const Recruitments = () => {
                     name="domain_reason"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-base font-medium">
-                          Why these domains? <span className="text-destructive">*</span>
-                        </FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Tell us why you're interested in your selected domains"
-                            className="min-h-[150px] bg-white/50 backdrop-blur-sm border-muted-foreground/20 
-                              resize-none transition-all duration-200 focus:ring-2 focus:ring-primary/20 
-                              focus:border-primary"
-                            {...field}
-                          />
-                        </FormControl>
+                        
+                       
                         <FormMessage className="text-sm" />
                       </FormItem>
                     )}
@@ -833,6 +823,55 @@ const Recruitments = () => {
                         </div>
                       )}
                     </div>
+                  )}
+
+                  {/* Preference 2: What do you know about this domain? */}
+                  {form.watch("domain_preference_2") && (
+                    <FormField
+                      control={form.control}
+                      name="domain_knowledge_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>What do you know about this domain? (Second Preference) <span className="text-destructive">*</span></FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Describe your knowledge of this domain (Second Preference)"
+                              className="min-h-[120px] resize-none"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+
+                  {/* Preference 2: Do you have any experience in this domain? */}
+                  {form.watch("domain_preference_2") && (
+                    <FormField
+                      control={form.control}
+                      name="domain_experience_2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Do you have any experience in this domain? (Second Preference) <span className="text-destructive">*</span></FormLabel>
+                          <Select 
+                            onValueChange={field.onChange} 
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select yes/no" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="Yes">Yes</SelectItem>
+                              <SelectItem value="No">No</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   )}
 
                   <Button 
