@@ -24,7 +24,6 @@ interface RecruitmentForm {
   is_hostellite: string;
   domain_preference_1: string;
   domain_preference_2: string;
-  domain_reason: string;
   domain_knowledge: string;
   domain_experience: string;
   experience_details?: string;
@@ -71,7 +70,6 @@ const formSchema = z.object({
   is_hostellite: z.string().min(1, "Please select yes or no"),
   domain_preference_1: z.string().min(1, "Please select your first domain preference"),
   domain_preference_2: z.string().optional(), // Making second preference optional
-  domain_reason: z.string().min(1, "Please explain why you chose these domains"),
   domain_knowledge: z.string().min(1, "Please describe your domain knowledge"),
   domain_experience: z.string().min(1, "Please select yes or no"),
   experience_details: z.string().optional(),
@@ -157,9 +155,11 @@ const formSchema = z.object({
 
 const domains = [
   "Army Permissions",
+  "Disco",
   "Event Management",
   "Sponsorship",
-  "Videography & Video Editing",
+  "Videography & Photography",
+  "Video Editing",
   "Creatives",
   "Logistics",
   "Operations",
@@ -167,9 +167,67 @@ const domains = [
   "Stage & Infra",
   "Public Relations",
   "Hospitality",
-  "Disco",
   "Design",
 ];
+
+// Add this function before the Recruitments component
+const formatSubmissionData = (data: RecruitmentForm) => {
+  // Base data structure matching your database schema
+  return {
+    // Basic Information
+    name: data.name,
+    srn: data.srn,
+    contact_no: data.contact_no,
+    email: data.email,
+    department: data.department,
+    year_semester: data.year_semester,
+    is_hostellite: data.is_hostellite,
+
+    // Domain Preferences
+    domain_preference_1: data.domain_preference_1,
+    domain_preference_2: data.domain_preference_2 || null,
+    domain_knowledge: data.domain_knowledge,
+    domain_experience: data.domain_experience,
+    experience_details: data.experience_details || null,
+
+    // Design Domain Fields
+    design_club_experience: data.design_club_experience || null,
+    design_hours_per_day: data.design_hours_per_day || null,
+    design_software_photoshop: data.design_software_photoshop || false,
+    design_software_illustrator: data.design_software_illustrator || false,
+    design_software_procreate: data.design_software_procreate || false,
+    design_software_figma: data.design_software_figma || false,
+    design_software_other: data.design_software_other || null,
+    design_time_pressure: data.design_time_pressure || null,
+    design_group_coordination: data.design_group_coordination || null,
+
+    // Operations Domain Fields
+    operations_offering: data.operations_offering || null,
+    operations_previous_experience: data.operations_previous_experience || null,
+    operations_residence_distance: data.operations_residence_distance || null,
+
+    // Videography Domain Fields
+    videography_subdomain: data.videography_subdomain || null,
+
+    // Hospitality Domain Fields
+    hospitality_vehicle: data.hospitality_vehicle || null,
+
+    // Second Preference Fields
+    domain_knowledge_2: data.domain_knowledge_2 || null,
+    domain_experience_2: data.domain_experience_2 || null,
+    experience_details_2: data.experience_details_2 || null,
+    design_software_2: data.design_software_2 || null,
+    design_skill_2: data.design_skill_2 || null,
+    design_portfolio_2: data.design_portfolio_2 || null,
+    operations_offering_2: data.operations_offering_2 || null,
+    operations_previous_experience_2: data.operations_previous_experience_2 || null,
+    operations_residence_distance_2: data.operations_residence_distance_2 || null,
+    videography_subdomain_2: data.videography_subdomain_2 || null,
+    hospitality_vehicle_2: data.hospitality_vehicle_2 || null,
+    army_contacts: data.army_contacts || null,
+    army_contacts_2: data.army_contacts_2 || null,
+  };
+};
 
 const Recruitments = () => {
   console.log("Recruitment component rendered");
@@ -187,7 +245,6 @@ const Recruitments = () => {
       is_hostellite: "",
       domain_preference_1: "",
       domain_preference_2: "",
-      domain_reason: "",
       domain_knowledge: "",
       domain_experience: "No",
       experience_details: "",
@@ -215,26 +272,34 @@ const Recruitments = () => {
 
   const onSubmit = async (data: RecruitmentForm) => {
     setIsSubmitting(true);
-    
+    console.log("Form data:", data); // Debug log
+
     try {
+      const formattedData = formatSubmissionData(data);
+      console.log("Formatted data:", formattedData); // Debug log
+
       const { error } = await supabase
         .from('recruitments')
-        .insert([data]);
+        .insert([formattedData]);
 
-      if (error) throw error;
+      if (error) {
+        console.error("Submission error:", error);
+        throw error;
+      }
 
       toast({
-        title: "Application Submitted!",
+        title: "Application Submitted Successfully!",
         description: "Thank you for applying. We'll review your application soon.",
+        variant: "default"
       });
       
       form.reset();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error:', error);
       toast({
         variant: "destructive",
         title: "Submission Failed",
-        description: "There was an error submitting your application. Please try again.",
+        description: error.message || "There was an error submitting your application. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -493,18 +558,6 @@ const Recruitments = () => {
                       )}
                     />
                   </div>
-
-                  <FormField
-                    control={form.control}
-                    name="domain_reason"
-                    render={({ field }) => (
-                      <FormItem>
-                        
-                       
-                        <FormMessage className="text-sm" />
-                      </FormItem>
-                    )}
-                  />
 
                   <FormField
                     control={form.control}
