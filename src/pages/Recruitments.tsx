@@ -366,7 +366,7 @@ const Recruitments = () => {
                     name="srn"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>SRN <span className="text-destructive">*</span></FormLabel>
+                        <FormLabel>SRN/PRN <span className="text-destructive">*</span></FormLabel>
                         <FormControl>
                           <Input placeholder="Your SRN" {...field} />
                         </FormControl>
@@ -836,7 +836,7 @@ const Recruitments = () => {
                               onChange={(e) => form.setValue("operations_residence_distance", e.target.value)}
                             />
                           </div>
-                          
+
                         </div>
                       )}
                       
