@@ -156,7 +156,7 @@ const formSchema = z.object({
 const domains = [
   "Army Permissions",
   "Disco",
-  "Event Management",
+  //"Event Management",
   "Sponsorship",
   "Videography & Photography",
   "Video Editing",
