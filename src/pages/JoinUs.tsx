@@ -55,65 +55,65 @@ const JoinUs = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="pt-20">
+      <main className="pt-16 sm:pt-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
-          <div className="container mx-auto px-3">
-            <div className="inline-flex items-center px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-sm font-medium mb-6">
+        <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-8 sm:py-10 text-center">
+          <div className="container mx-auto px-3 sm:px-4">
+            <div className="inline-flex items-center px-3 sm:px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6">
               Join Us
             </div>
-            <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold mb-4 sm:mb-6">
               Become a <span className="text-orange-500">Sponsor</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-4 sm:mb-6 px-2">
               Partner with us to make a meaningful impact in supporting the families of our brave martyrs who sacrificed everything for our nation.
             </p>
           </div>
         </section>
 
         {/* Sponsorship Tiers */}
-        <section className="py-10 bg-accent/5">
-          <div className="container mx-auto px-3">
+        <section className="py-8 sm:py-10 bg-accent/5">
+          <div className="container mx-auto px-3 sm:px-4">
             <div className="text-center mb-6">
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-playfair font-bold mb-4">
                 Sponsorship <span className="text-primary">Opportunities</span>
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
                 Join us in making a difference. Choose the sponsorship tier that best aligns with your organization's goals.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 max-w-5xl mx-auto">
               {/* Title Sponsors */}
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
                 <Card className="relative bg-orange-500 h-full border-2 border-white">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-white">Title Sponsors</CardTitle>
-                    <CardDescription className="text-white/90 space-y-4">
+                  <CardHeader className="p-4 sm:p-6">
+                    <CardTitle className="text-xl sm:text-2xl font-playfair mb-4 sm:mb-6 text-white">Title Sponsors</CardTitle>
+                    <CardDescription className="text-white/90 space-y-3 sm:space-y-4">
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Platinum Sponsor benefits + Announcements on, before, and after all events (20+ events)</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Platinum Sponsor benefits + Announcements on, before, and after all events (20+ events)</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Company choice of branding items like balloon arches, etc around campus</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Company choice of branding items like balloon arches, etc around campus</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Print media presence</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Print media presence</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Logo and name prominently displayed on jerseys, alongside the Samarpana logo on all merchandise</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Logo and name prominently displayed on jerseys, alongside the Samarpana logo on all merchandise</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Company name on all forms of digital and offline marketing and campaigning</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Company name on all forms of digital and offline marketing and campaigning</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Any 5 free marathon tickets</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Any 5 free marathon tickets</span>
                       </p>
                     </CardDescription>
                   </CardHeader>
@@ -124,9 +124,9 @@ const JoinUs = () => {
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
                 <Card className="relative bg-white border-2 border-orange-500 h-full">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-orange-600">Platinum Sponsors</CardTitle>
-                    <CardDescription className="text-gray-600 space-y-4">
+                  <CardHeader className="p-4 sm:p-6">
+                    <CardTitle className="text-xl sm:text-2xl font-playfair mb-4 sm:mb-6 text-orange-600">Platinum Sponsors</CardTitle>
+                    <CardDescription className="text-gray-600 space-y-3 sm:space-y-4">
                       <p className="flex items-start gap-2">
                         <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
                         <span>Gold Sponsor benefits + Announcements during flash mobs, marketing and campaigning events</span>
@@ -160,20 +160,20 @@ const JoinUs = () => {
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
                 <Card className="relative bg-orange-500 h-full border-2 border-white">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-white">Gold Sponsors</CardTitle>
-                    <CardDescription className="text-white/90 space-y-4">
+                  <CardHeader className="p-4 sm:p-6">
+                    <CardTitle className="text-xl sm:text-2xl font-playfair mb-4 sm:mb-6 text-white">Gold Sponsors</CardTitle>
+                    <CardDescription className="text-white/90 space-y-3 sm:space-y-4">
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Silver sponsor benefits + Standee on main stage and other locations</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Silver sponsor benefits + Standee on main stage and other locations</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Conduct customized promotional events in the student Lounge Stall space in a high-crowd area</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Conduct customized promotional events in the student Lounge Stall space in a high-crowd area</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-white mt-1 flex-shrink-0" />
-                        <span>Logo on event certificates</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-white mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Logo on event certificates</span>
                       </p>
                     </CardDescription>
                   </CardHeader>
@@ -184,20 +184,20 @@ const JoinUs = () => {
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-200"></div>
                 <Card className="relative bg-white border-2 border-orange-500 h-full">
-                  <CardHeader className="p-6">
-                    <CardTitle className="text-2xl font-playfair mb-6 text-orange-600">Silver Sponsors</CardTitle>
-                    <CardDescription className="text-gray-600 space-y-4">
+                  <CardHeader className="p-4 sm:p-6">
+                    <CardTitle className="text-xl sm:text-2xl font-playfair mb-4 sm:mb-6 text-orange-600">Silver Sponsors</CardTitle>
+                    <CardDescription className="text-gray-600 space-y-3 sm:space-y-4">
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>All sponsorship benefits PLUS standees in high-crowd areas</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500 mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">All sponsorship benefits PLUS standees in high-crowd areas</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Logos on all event-related notifications on the PES app, visible to over 16,000 students</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500 mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Logos on all event-related notifications on the PES app, visible to over 16,000 students</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <Star className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
-                        <span>Placement of a standee in the student lounge</span>
+                        <Star className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500 mt-1 flex-shrink-0" />
+                        <span className="text-sm sm:text-base">Placement of a standee in the student lounge</span>
                       </p>
                     </CardDescription>
                   </CardHeader>
@@ -208,25 +208,25 @@ const JoinUs = () => {
         </section>
 
         {/* Call to Action - Contact */}
-        <section className="py-16 bg-accent/5">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-playfair font-bold text-foreground mb-4">
+        <section className="py-12 sm:py-16 bg-accent/5">
+          <div className="container mx-auto px-3 sm:px-4">
+            <div className="text-center mb-8 sm:mb-12">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-playfair font-bold text-foreground mb-4">
                 Ready to Join Us?
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
                 Reach out to our team to discuss sponsorship opportunities and make a difference together.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
               {contacts.map((contact) => (
                 <div
                   key={contact.name}
-                  className="bg-card rounded-lg p-6 border border-border shadow-sm"
+                  className="bg-card rounded-lg p-4 sm:p-6 border border-border shadow-sm"
                 >
-                  <h3 className="font-playfair text-xl font-semibold mb-2">{contact.name}</h3>
-                  <p className="text-muted-foreground mb-4">{contact.role}</p>
+                  <h3 className="font-playfair text-lg sm:text-xl font-semibold mb-2">{contact.name}</h3>
+                  <p className="text-sm sm:text-base text-muted-foreground mb-3 sm:mb-4">{contact.role}</p>
                   
                   <div className="space-y-3">
                     {/* Phone */}
