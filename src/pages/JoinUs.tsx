@@ -24,19 +24,9 @@ const JoinUs = () => {
       phone: "+91 78926 73399"
     },
     {
-      name: "Krupa Jadhav",
-      role: "Sponsorship Contact",
-      phone: "+91 86608 16801"
-    },
-    {
       name: "Rohan",
       role: "Sponsorship Contact",
       phone: "+91 63607 38746"
-    },
-    {
-      name: "Shashwat",
-      role: "Sponsorship Contact",
-      phone: "+91 97413 99540"
     }
   ];
 
