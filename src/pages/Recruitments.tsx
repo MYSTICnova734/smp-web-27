@@ -13,6 +13,9 @@ import { supabase } from "@/lib/supabase";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+// Toggle this flag to open/close recruitments
+const RECRUITMENTS_OPEN = false;
+
 // Define the form interface directly in this file
 interface RecruitmentForm {
   name: string;
@@ -321,25 +324,32 @@ const Recruitments = () => {
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-6xl font-playfair font-bold mb-6">
               <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-                Recruitments 2025
+                Recruitments 2025 {RECRUITMENTS_OPEN ? "" : "— Closed"}
               </span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Join us in creating unforgettable experiences at Samarpana. 
-              We're looking for passionate individuals to be part of our journey.
+              {RECRUITMENTS_OPEN
+                ? (
+                  <>Join us in creating unforgettable experiences at Samarpana. We're looking for passionate individuals to be part of our journey.</>
+                )
+                : (
+                  <>Recruitments are currently closed. Thank you for your interest! Fllow our socials for updates.</>
+                )}
             </p>
           </div>
 
           <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-xl hover:bg-white/98 transition-all duration-500">
-            <CardHeader className="space-y-2 border-b pb-8 text-center">
-              <CardTitle className="text-2xl md:text-3xl font-playfair">Application Form</CardTitle>
-              <CardDescription className="text-base text-muted-foreground/90">
-                Fill out the details below to apply for a position in our team.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-8">
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            {RECRUITMENTS_OPEN ? (
+              <>
+                <CardHeader className="space-y-2 border-b pb-8 text-center">
+                  <CardTitle className="text-2xl md:text-3xl font-playfair">Application Form</CardTitle>
+                  <CardDescription className="text-base text-muted-foreground/90">
+                    Fill out the details below to apply for a position in our team.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="pt-8">
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                   <FormField
                     control={form.control}
                     name="name"
@@ -1112,27 +1122,48 @@ const Recruitments = () => {
                     </div>
                   )}
 
-                  <Button 
-                    type="submit" 
-                    className="w-full h-12 text-base font-medium 
-                      bg-gradient-to-r from-primary to-primary/90 
-                      hover:opacity-90 transition-all duration-200
-                      shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30
-                      disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <span className="flex items-center gap-2">
-                        <span className="animate-spin">◌</span>
-                        Submitting...
-                      </span>
-                    ) : (
-                      "Submit Application"
-                    )}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
+                      <Button 
+                        type="submit" 
+                        className="w-full h-12 text-base font-medium 
+                          bg-gradient-to-r from-primary to-primary/90 
+                          hover:opacity-90 transition-all duration-200
+                          shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30
+                          disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? (
+                          <span className="flex items-center gap-2">
+                            <span className="animate-spin">◌</span>
+                            Submitting...
+                          </span>
+                        ) : (
+                          "Submit Application"
+                        )}
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </>
+            ) : (
+              <>
+                
+                <CardContent className="pt-8">
+                  <div className="text-center space-y-6">
+                    <p className="text-muted-foreground">
+                      Follow us on Instagram for announcements and update! :))
+                    </p>
+                    <a
+                      href="https://www.instagram.com/" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center px-6 h-12 rounded-md bg-primary text-white hover:opacity-90 transition"
+                    >
+                      Visit our Instagram
+                    </a>
+                  </div>
+                </CardContent>
+              </>
+            )}
           </Card>
         </div>
       </main>
