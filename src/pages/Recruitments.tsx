@@ -1153,7 +1153,7 @@ const Recruitments = () => {
                       Follow us on Instagram for announcements and update! :))
                     </p>
                     <a
-                      href="https://www.instagram.com/" 
+                      href="https://www.instagram.com/samarpana.india" 
                       target="_blank" 
                       rel="noreferrer"
                       className="inline-flex items-center justify-center px-6 h-12 rounded-md bg-primary text-white hover:opacity-90 transition"
