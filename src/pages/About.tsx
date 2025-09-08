@@ -181,6 +181,33 @@ const About = () => {
                   loading="lazy"
                 />
               </div>
+
+              {/* Army Fam 1 */}
+              <div className="photo-item">
+                <img 
+                  src="/smp_imgs/army-fam1.jpg" 
+                  alt="Army Family 1" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* Army Fam 2 */}
+              <div className="photo-item">
+                <img 
+                  src="/smp_imgs/army-fam2.jpg" 
+                  alt="Army Family 2" 
+                  loading="lazy"
+                />
+              </div>
+              
+              {/* Army Fam 5 */}
+              <div className="photo-item">
+                <img 
+                  src="/smp_imgs/army-fam5.jpg" 
+                  alt="Army Family 5" 
+                  loading="lazy"
+                />
+              </div>
               
               {/* Garba Event */}
               <div className="photo-item">

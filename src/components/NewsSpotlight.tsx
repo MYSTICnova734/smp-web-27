@@ -1,36 +1,43 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, ExternalLink, Trophy, Users, Heart } from "lucide-react";
+import { Calendar, ExternalLink, Trophy, Users, Heart, Flag, Gift, Ribbon } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const NewsSpotlight = () => {
   const newsItems = [
     {
       id: 1,
-      title: "₹10 Lakh Raised for Martyr Families",
-      description: "Our recent fundraising campaign successfully raised ₹10 lakh to support families of brave martyrs from Karnataka region.",
-      date: "15 Jan 2024",
-      category: "Fundraising",
-      icon: <Heart className="h-5 w-5" />,
-      image: "/placeholder.svg"
+      title: "Independence Day Celebration",
+      description: "Independence Day at PES was an occasion of jubilation with flag hoisting, inspiring speeches, and performances celebrating our nation's spirit.",
+      date: "15 Aug 2025",
+      category: "Event",
+      icon: <Flag className="h-5 w-5" />,
+      image: "/smp_imgs/independence-day.JPG",
+      slug: "independence-day",
+      instagramLink: "https://www.instagram.com/p/DMfjGrrypkV/"
     },
     {
       id: 2,
-      title: "Honour Ceremony at PES University",
-      description: "A special ceremony was organized to honour local martyrs with participation from over 500 students and faculty members.",
-      date: "28 Dec 2023",
-      category: "Event",
-      icon: <Trophy className="h-5 w-5" />,
-      image: "/placeholder.svg"
+      title: "Extensive Donation Drive",
+      description: "The Samarpana Team organized a donation drive supporting underprivileged communities, engaging with fifteen orphanages and two old-age homes.",
+      date: "10 Jun 2025",
+      category: "Community",
+      icon: <Gift className="h-5 w-5" />,
+      image: "/smp_imgs/donation-drive.jpg",
+      slug: "donation-drive",
+      instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/"
     },
     {
       id: 3,
-      title: "200+ Student Volunteers Join Mission",
-      description: "Record number of students have joined our mission to support martyr families across Bengaluru and surrounding areas.",
-      date: "10 Dec 2023",
-      category: "Community",
-      icon: <Users className="h-5 w-5" />,
-      image: "/placeholder.svg"
+      title: "Veeron ki Rakhi Celebration",
+      description: "PES celebrated Veeron Ki Rakhi to honor our brave soldiers with heartfelt messages and postcards from students, faculty, and staff.",
+      date: "30 Jul 2025",
+      category: "Event",
+      icon: <Ribbon className="h-5 w-5" />,
+      image: "/smp_imgs/veeron-ki-rakhi.png",
+      slug: "veeron-ki-rakhi",
+      instagramLink: "https://www.instagram.com/p/DNI73AQyEar/"
     }
   ];
 
@@ -74,37 +81,43 @@ const NewsSpotlight = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Card className="group hover:shadow-lg transition-all duration-300 h-full">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge variant="secondary" className="flex items-center gap-1">
-                      {item.icon}
-                      {item.category}
-                    </Badge>
-                    <div className="flex items-center text-sm text-muted-foreground">
-                      <Calendar className="h-4 w-4 mr-1" />
-                      {item.date}
+              <Link to={`/news/${item.slug}`} className="block h-full">
+                <Card className="group hover:shadow-lg transition-all duration-300 h-full">
+                  <CardHeader>
+                    <div className="flex items-center justify-between mb-3">
+                      <Badge variant="secondary" className="flex items-center gap-1">
+                        {item.icon}
+                        {item.category}
+                      </Badge>
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <Calendar className="h-4 w-4 mr-1" />
+                        {item.date}
+                      </div>
                     </div>
-                  </div>
-                  
-                  <div className="aspect-video bg-accent/20 rounded-lg mb-4 flex items-center justify-center">
-                    <span className="text-muted-foreground text-sm">News Image</span>
-                  </div>
-                  
-                  <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2">
-                    {item.title}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-3">
-                    {item.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <button className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-medium">
-                    Read More
-                    <ExternalLink className="h-4 w-4" />
-                  </button>
-                </CardContent>
-              </Card>
+                    
+                    <div className="aspect-video rounded-lg mb-4 overflow-hidden">
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    
+                    <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2">
+                      {item.title}
+                    </CardTitle>
+                    <CardDescription className="line-clamp-3">
+                      {item.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-medium">
+                      Read More
+                      <ExternalLink className="h-4 w-4" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
             </motion.div>
           ))}
         </div>
