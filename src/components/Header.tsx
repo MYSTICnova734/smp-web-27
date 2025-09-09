@@ -13,7 +13,7 @@ const Header = () => {
     // { name: "Team", href: "/team" },
     { name: "Sponsors", href: "/sponsors" },
     { name: "Contact", href: "/contact" },
-    {name: "Recruitments", href: "/recruitments" },
+    { name: "Ticketing", href: "https://samarpana-project.onrender.com/", external: true },
   ];
 
   return (
@@ -31,6 +31,8 @@ const Header = () => {
               <a
                 key={item.name}
                 href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
                 className="text-base font-medium text-foreground hover:text-primary transition-colors duration-200 relative group"
               >
                 {item.name}
@@ -78,6 +80,8 @@ const Header = () => {
                 <a
                   key={item.name}
                   href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
                   className="block px-4 py-3 text-base font-medium text-foreground hover:text-primary hover:bg-accent/50 transition-colors duration-200 text-center"
                   onClick={() => setIsMenuOpen(false)}
                 >
