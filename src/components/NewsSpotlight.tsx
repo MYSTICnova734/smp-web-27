@@ -29,6 +29,7 @@ const NewsSpotlight = () => {
       instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/"
     },
     
+
     {
       id: 3,
       title: "Veeron ki Rakhi Celebration",
