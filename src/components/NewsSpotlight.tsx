@@ -28,6 +28,7 @@ const NewsSpotlight = () => {
       slug: "donation-drive",
       instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/"
     },
+
     
 
     {
