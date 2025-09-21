@@ -13,6 +13,7 @@ const Header = () => {
     // { name: "Team", href: "/team" },
     { name: "Sponsors", href: "/sponsors" },
     { name: "Contact", href: "/contact" },
+    { name: "Code of Honour 2.0", href: "/hackathon" },
     { name: "Ticketing", href: "https://samarpana-project.onrender.com/", external: true },
   ];
 
