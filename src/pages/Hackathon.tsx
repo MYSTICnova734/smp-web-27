@@ -74,11 +74,6 @@ const Hackathon = () => {
                 </CardContent>
               </Card>
             </div>
-
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              <Lightbulb className="w-5 h-5 mr-2" />
-              Register Now
-            </Button>
           </div>
         </div>
       </section>
