@@ -17,6 +17,7 @@ const NewsSpotlight = () => {
       slug: "independence-day",
       instagramLink: "https://www.instagram.com/p/DMfjGrrypkV/"
     },
+    
     {
       id: 2,
       title: "Extensive Donation Drive",
@@ -29,7 +30,7 @@ const NewsSpotlight = () => {
       instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/"
     },
 
-    
+
 
     {
       id: 3,
