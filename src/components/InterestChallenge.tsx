@@ -71,10 +71,10 @@ const InterestChallenge = () => {
     }
   };
 
-  const completeChallenge = () => {
+  const completeChallenge = async () => {
     setIsLoading(true);
     
-    setTimeout(() => {
+    try {
       // Record the challenge completion
       const challengeData = {
         challengeType: selectedChallenge?.type,
@@ -83,16 +83,24 @@ const InterestChallenge = () => {
         completionTime: new Date().toISOString()
       };
       
-      interactionService.addSubmission(challengeData);
+      await interactionService.addSubmission(challengeData);
       setIsCompleted(true);
-      setIsLoading(false);
       localStorage.setItem('hackathon_challenge_completed', 'true');
       
       toast({
         title: "Challenge Completed! 🎉",
         description: "Your interest in Code of Honour 2.0 has been recorded!",
       });
-    }, 1000);
+    } catch (error) {
+      console.error('Error completing challenge:', error);
+      toast({
+        title: "Submission Error",
+        description: "There was a problem recording your interest. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const resetChallenge = () => {

@@ -16,10 +16,30 @@ const InteractionCounter = ({
 }: InteractionCounterProps) => {
   const [interactionCount, setInteractionCount] = useState(0);
   const [submissionCount, setSubmissionCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     setInteractionCount(interactionService.getInteractionCount());
-    setSubmissionCount(interactionService.getSubmissionCount());
+    
+    // Fetch submission count asynchronously
+    const fetchSubmissionCount = async () => {
+      try {
+        setIsLoading(true);
+        const count = await interactionService.getSubmissionCount();
+        setSubmissionCount(count);
+      } catch (error) {
+        console.error('Error fetching submission count:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchSubmissionCount();
+    
+    // Refresh the counter every minute to keep it updated
+    const intervalId = setInterval(fetchSubmissionCount, 60000);
+    
+    return () => clearInterval(intervalId);
   }, []);
 
   if (variant === "minimal") {
@@ -38,7 +58,9 @@ const InteractionCounter = ({
         {showSubmissions && (
           <div className="flex items-center space-x-2">
             <TrendingUp className="w-5 h-5 text-secondary" />
-            <span className="text-lg font-bold text-secondary">{submissionCount}</span>
+            <span className="text-lg font-bold text-secondary">
+              {isLoading ? "..." : submissionCount}
+            </span>
             <span className="text-sm text-muted-foreground">Challenge Completions</span>
           </div>
         )}
@@ -61,7 +83,9 @@ const InteractionCounter = ({
             <div className="flex items-center justify-center space-x-2">
               <TrendingUp className="w-5 h-5 text-secondary" />
               <div className="text-center">
-                <div className="text-xl font-bold text-secondary">{submissionCount}</div>
+                <div className="text-xl font-bold text-secondary">
+                  {isLoading ? "..." : submissionCount}
+                </div>
                 <div className="text-xs text-muted-foreground">Challenge Completions</div>
               </div>
             </div>
