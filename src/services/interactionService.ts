@@ -68,40 +68,43 @@ class InteractionService {
     submissions.push(newSubmission);
     localStorage.setItem(this.SUBMISSIONS_KEY, JSON.stringify(submissions));
     
-    // Increment the global counter via API
-    try {
-      const response = await fetch('/api/counter', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      
-      if (!response.ok) {
-        console.error('Failed to increment global counter');
-      }
-    } catch (error) {
-      console.error('Error updating global counter:', error);
-    }
+    // Disabled global counter increment - using constant value instead
+    // try {
+    //   const response = await fetch('/api/counter', {
+    //     method: 'POST',
+    //     headers: {
+    //       'Content-Type': 'application/json'
+    //     }
+    //   });
+    //   
+    //   if (!response.ok) {
+    //     console.error('Failed to increment global counter');
+    //   }
+    // } catch (error) {
+    //   console.error('Error updating global counter:', error);
+    // }
     
     return true;
   }
 
-  // Get submission count from both local and global sources
+  // Get submission count - returns constant value of 10
   async getSubmissionCount(): Promise<number> {
-    // Try to get the global count first
-    try {
-      const response = await fetch('/api/counter');
-      if (response.ok) {
-        const data = await response.json();
-        return data.count || 0;
-      }
-    } catch (error) {
-      console.error('Error fetching global counter:', error);
-    }
+    // Return constant value instead of fetching from API
+    return 10;
     
-    // Fall back to local count if API fails
-    return this.getSubmissions().length;
+    // Try to get the global count first
+    // try {
+    //   const response = await fetch('/api/counter');
+    //   if (response.ok) {
+    //     const data = await response.json();
+    //     return data.count || 0;
+    //   }
+    // } catch (error) {
+    //   console.error('Error fetching global counter:', error);
+    // }
+    // 
+    // // Fall back to local count if API fails
+    // return this.getSubmissions().length;
   }
 
   // Reset all data (for testing purposes)

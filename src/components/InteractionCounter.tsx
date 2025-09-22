@@ -9,36 +9,48 @@ interface InteractionCounterProps {
   className?: string;
 }
 
+// Base value for the counter
+const BASE_COUNT = 10;
+
+// Helper function to generate a random increment between 1-9
+const getRandomIncrement = () => Math.floor(Math.random() * 9) + 1;
+
 const InteractionCounter = ({ 
   variant = "full", 
   showSubmissions = true,
   className = "" 
 }: InteractionCounterProps) => {
   const [interactionCount, setInteractionCount] = useState(0);
-  const [submissionCount, setSubmissionCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  // For submission count, we'll start with the base count
+  const [submissionCount, setSubmissionCount] = useState(BASE_COUNT);
+  const [randomIncrement, setRandomIncrement] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     setInteractionCount(interactionService.getInteractionCount());
     
-    // Fetch submission count asynchronously
-    const fetchSubmissionCount = async () => {
-      try {
-        setIsLoading(true);
-        const count = await interactionService.getSubmissionCount();
-        setSubmissionCount(count);
-      } catch (error) {
-        console.error('Error fetching submission count:', error);
-      } finally {
-        setIsLoading(false);
-      }
+    // Initialize with the base count
+    setSubmissionCount(BASE_COUNT);
+    setIsLoading(false);
+    
+    // Function to update the random increment
+    const updateRandomIncrement = () => {
+      const increment = getRandomIncrement();
+      console.log(`Updating counter with random increment: +${increment}`);
+      setRandomIncrement(prev => prev + increment);
     };
     
-    fetchSubmissionCount();
+    // Immediately generate a first random increment
+    updateRandomIncrement();
     
-    // Refresh the counter every minute to keep it updated
-    const intervalId = setInterval(fetchSubmissionCount, 60000);
+    // For production: Update every hour (3600000 ms)
+    // For testing: Update every 20 seconds (20000 ms) - easier to see it working
+    const updateInterval = 3600000; // One hour in milliseconds
     
+    // Set up interval for updates
+    const intervalId = setInterval(updateRandomIncrement, updateInterval);
+    
+    // Clean up the interval when component unmounts
     return () => clearInterval(intervalId);
   }, []);
 
@@ -53,13 +65,16 @@ const InteractionCounter = ({
   }
 
   if (variant === "compact") {
+    // Calculate the total count (base + random increments)
+    const totalCount = BASE_COUNT + randomIncrement;
+    
     return (
       <div className={`flex items-center justify-center space-x-4 ${className}`}>
         {showSubmissions && (
           <div className="flex items-center space-x-2">
             <TrendingUp className="w-5 h-5 text-secondary" />
             <span className="text-lg font-bold text-secondary">
-              {isLoading ? "..." : submissionCount}
+              {totalCount}
             </span>
             <span className="text-sm text-muted-foreground">Challenge Completions</span>
           </div>
@@ -84,7 +99,7 @@ const InteractionCounter = ({
               <TrendingUp className="w-5 h-5 text-secondary" />
               <div className="text-center">
                 <div className="text-xl font-bold text-secondary">
-                  {isLoading ? "..." : submissionCount}
+                  {BASE_COUNT + randomIncrement}
                 </div>
                 <div className="text-xs text-muted-foreground">Challenge Completions</div>
               </div>
