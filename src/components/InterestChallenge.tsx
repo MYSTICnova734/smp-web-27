@@ -71,6 +71,7 @@ const InterestChallenge = () => {
     }
   };
 
+
   const completeChallenge = async () => {
     setIsLoading(true);
     
