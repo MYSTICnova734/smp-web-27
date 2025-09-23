@@ -50,13 +50,13 @@ const SocialPopup = ({
     <AnimatePresence>
       {isVisible && (
         <motion.div 
-          className="fixed bottom-8 left-8 z-50"
+          className="fixed bottom-8 left-8 z-50 bg-white rounded-lg"
           initial={{ opacity: 0, y: 50, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.8 }}
           transition={{ type: "spring", stiffness: 100, damping: 15 }}
         >
-          <Card className="w-72 shadow-lg border-primary/20 overflow-hidden">
+          <Card className="w-72 shadow-lg border border-primary/20 overflow-hidden bg-card">
             <div className="bg-gradient-to-r from-rose-500 via-purple-500 to-indigo-500 h-1.5" />
             <CardContent className="p-4">
               <div className="flex items-start">

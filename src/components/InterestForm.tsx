@@ -239,22 +239,22 @@ const InterestForm = () => {
             </div>
 
             {showSuccess ? (
-              <div className="text-center p-6 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+              <div className="text-center p-6 bg-white-50 dark:bg-white-950/20 rounded-lg border border-green-200 dark:border-green-800">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
                   <Sparkles className="w-8 h-8 text-yellow-500 animate-pulse" />
                 </div>
-                <h3 className="text-xl font-bold text-green-700 dark:text-green-300 mb-2">
+                <h3 className="text-xl font-bold text-black-700 dark:text-black-300 mb-2">
                   🎉 Congratulations!
                 </h3>
-                <p className="text-green-600 dark:text-green-400 mb-4">
+                <p className="text-black-600 dark:text-black-400 mb-4">
                   You've successfully solved the cryptic code! The answer was <strong>SAMARPANA</strong>.
                 </p>
-                <div className="mb-4 p-3 bg-green-100 dark:bg-green-900/30 rounded-lg">
-                  <p className="text-sm text-green-700 dark:text-green-300">
+                <div className="mb-4 p-3 bg-white-100 dark:bg-white-900/30 rounded-lg border border-primary/20 border-colors-primary/30">
+                  <p className="text-sm text-orange-700 dark:text-black-300">
                     <strong>Explanation:</strong> 19→S, 1→A, 13→M, 1→A, 18→R, 16→P, 1→A, 14→N, 1→A = "SAMARPANA"
                   </p>
-                  <p className="text-xs text-green-600 dark:text-green-400 mt-2">
+                  <p className="text-xs text-orange-600 dark:text-orange-400 mt-2">
                     <em>Samarpana</em> (समर्पण) means "dedication" or "surrender" in Sanskrit - the very essence of service to our nation.
                   </p>
                 </div>
@@ -332,8 +332,8 @@ const InterestForm = () => {
                 <p className="text-sm text-muted-foreground">₹50,000<br/>+ Recognition</p>
               </div>
               
-              <div className="p-4 bg-accent/5 rounded-lg border border-accent/20">
-                <Users className="w-8 h-8 mx-auto mb-2 text-accent" />
+              <div className="p-4 bg-white rounded-lg border-2 border-orange-500/20">
+                <Users className="w-8 h-8 mx-auto mb-2 text-orange-500" />
                 <h5 className="font-semibold mb-1">Team Size</h5>
                 <p className="text-sm text-muted-foreground">3-4 Members<br/>₹75 per person</p>
               </div>

@@ -115,21 +115,21 @@ const InterestChallenge = () => {
     return (
       <div className="space-y-6">
         <InteractionCounter variant="compact" showSubmissions={true} />
-        
-        <Card className="text-center border-green-200 bg-green-50 dark:bg-green-950/20">
+
+        <Card className="text-center border-orange-200 bg-orange-50 dark:bg-orange-950/20">
           <CardContent className="pt-6">
-            <Trophy className="w-16 h-16 mx-auto mb-4 text-green-500" />
-            <h3 className="text-2xl font-bold text-green-700 dark:text-green-300 mb-2">
+            <Trophy className="w-16 h-16 mx-auto mb-4 text-black-500" />
+            <h3 className="text-2xl font-bold text-black-700 dark:text-black-300 mb-2">
               Challenge Completed! 🎉
             </h3>
-            <p className="text-green-600 dark:text-green-400 mb-4">
+            <p className="text-black-600 dark:text-black-400 mb-4">
               Congratulations! You've successfully shown your interest in Code of Honour 2.0.
             </p>
             <p className="text-sm text-muted-foreground mb-4">
               Your participation has been recorded. We'll keep you updated about the hackathon!
             </p>
             <div className="flex gap-2 justify-center">
-              <Button onClick={resetChallenge} variant="outline" className="border-green-300 text-green-700 hover:bg-green-100">
+              <Button onClick={resetChallenge} variant="outline" className="border-orange-300 text-black-700 hover:bg-green-100">
                 Try Another Challenge
               </Button>
               <Button onClick={() => {
