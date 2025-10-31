@@ -333,7 +333,7 @@ const About = () => {
               <div className="flex justify-center">
                 <div className="w-full h-[400px] sm:h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
                   <iframe
-                    src="https://www.instagram.com/reel/DNX8C5utny-/embed"
+                    src="https://www.instagram.com/reel/DOrMchRk4MX/embed"
                     width="100%"
                     height="100%"
                     frameBorder="0"
@@ -348,7 +348,7 @@ const About = () => {
               <div className="flex justify-center">
                 <div className="w-full h-[400px] sm:h-[500px] max-w-[320px] overflow-hidden rounded-lg shadow-lg border border-accent/20 bg-card">
                   <iframe
-                    src="https://www.instagram.com/reel/DMAgz8MtnE8/embed"
+                    src="https://www.instagram.com/reel/DPHlWZkE8fW/embed"
                     width="100%"
                     height="100%"
                     frameBorder="0"

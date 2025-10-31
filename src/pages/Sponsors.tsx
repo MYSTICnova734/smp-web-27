@@ -26,6 +26,8 @@ const Sponsors = () => {
       logo: "/logos/union-boi.png",
       description: "Leading public sector bank committed to social responsibility and community welfare.",
       contribution: "Financial Services Partner"
+      ,
+      year: 2025
     },
     {
       id: 4,
@@ -124,6 +126,8 @@ const Sponsors = () => {
       logo: "/logos/excelcare_logo.png",
       description: "Healthcare provider supporting medical assistance and community health programs.",
       contribution: "Healthcare Partner"
+      ,
+      year: 2025
     },
     {
       id: 18,
@@ -145,6 +149,23 @@ const Sponsors = () => {
       logo: "/logos/track-and-trail.png",
       description: "Adventure and outdoor activity organizer supporting active lifestyle initiatives.",
       contribution: "Adventure Partner"
+    }
+    ,
+    {
+      id: 21,
+      name: "IBM",
+      logo: "/logos/ibm.png",
+      description: "Technology partner supporting infrastructure and mentorship initiatives.",
+      contribution: "Technology Partner",
+      year: 2025
+    },
+    {
+      id: 22,
+      name: "TVS",
+      logo: "/logos/tvs.jpg",
+      description: "Automotive partner supporting mobility and event logistics. TVS sponsored free water for attendees at events.",
+      contribution: "Mobility Partner",
+      year: 2025
     }
   ];
 
@@ -198,6 +219,43 @@ const Sponsors = () => {
                 </div>
                 <p className="text-sm text-muted-foreground">Families Benefited</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Sponsors'25 (dynamic from sponsors array) */}
+        <section className="py-10">
+          <div className="container mx-auto px-3 mb-8">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
+                Sponsors'25
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Welcome our sponsors for 2025 — proud partners supporting this year's events.
+              </p>
+            </div>
+
+            <div className="space-y-4 max-w-4xl mx-auto">
+              {sponsors.filter(s => s.year === 2025).map((sponsor) => (
+                <Card key={`s25-${sponsor.id}`} className="group hover:shadow-lg transition-all duration-300 bg-gradient-to-br from-black/60 to-black/40 border border-accent/10 text-foreground">
+                  <CardContent>
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center overflow-hidden p-2">
+                        {sponsor.logo !== "/placeholder.svg" ? (
+                          <img src={sponsor.logo} alt={`${sponsor.name} logo`} className="max-w-full max-h-full object-contain" />
+                        ) : (
+                          <span className="text-lg font-bold text-primary">{sponsor.name.charAt(0)}</span>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold">{sponsor.name}</h3>
+                        <p className="text-sm text-primary font-medium">{sponsor.contribution}</p>
+                        <p className="text-sm text-muted-foreground mt-2">{sponsor.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
