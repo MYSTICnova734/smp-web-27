@@ -3,18 +3,20 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedLogo from "./AnimatedLogo";
 
+type NavItem = { name: string; href: string; external?: boolean };
+
+const navItems: NavItem[] = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Events", href: "/events" },
+  { name: "Team", href: "/team" },
+  { name: "Sponsors", href: "/sponsors" },
+  { name: "Contact", href: "/contact" },
+  { name: "Code of Honour 2.0", href: "/hackathon" },
+];
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const navItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Events", href: "/events" },
-    // { name: "Team", href: "/team" },
-    { name: "Sponsors", href: "/sponsors" },
-    { name: "Contact", href: "/contact" },
-    { name: "Code of Honour 2.0", href: "/hackathon" },
-  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
