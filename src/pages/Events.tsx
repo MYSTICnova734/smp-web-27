@@ -60,19 +60,19 @@ const Events = () => {
       category: "Cultural",
       status: "completed",
       instagramLink: "https://www.instagram.com/reel/DPHlWZkE8fW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-      image: "/smp_imgs/garba_now1.png",
+      image: "/smp_imgs/garba_now2.jpg",
     },
-    // {
-    //   id: 6,
-    //   title: "Code of Honour 2.0",
-    //   date: "11 & 12 Oct, 2025",
-    //   location: "PESU52",
-    //   description: "Our flagship hackathon in collaboration with Shunya: The Math Tech Club of PESU focusing on real-world problem solving for defense and society.",
-    //   category: "Hackathon",
-    //   status: "completed",
-    //   instagramLink: "https://www.instagram.com/reel/DPA5ZIakvii/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    //   // No image provided yet
-    // },
+    {
+      id: 6,
+      title: "Code of Honour 2.0",
+      date: "11 & 12 Oct, 2025",
+      location: "PESU52",
+      description: "Our flagship hackathon in collaboration with Shunya: The Math Tech Club of PESU focusing on real-world problem solving for defense and society.",
+      category: "Hackathon",
+      status: "completed",
+      instagramLink: "https://www.instagram.com/reel/DPA5ZIakvii/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      image: "/smp_imgs/coh.jpeg",
+    },
   ];
 
   const getStatusColor = (status: string) => {
@@ -183,14 +183,13 @@ const Events = () => {
                       </CardFooter>
                     </Card>
                   </div>
+
                 </div>
               ))}
             </div>
           </div>
         </section>
-
       </main>
-
       <Footer />
     </div>
   );
