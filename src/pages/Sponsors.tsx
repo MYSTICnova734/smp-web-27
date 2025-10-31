@@ -237,11 +237,11 @@ const Sponsors = () => {
 
             <div className="space-y-4 max-w-4xl mx-auto">
               {sponsors.filter(s => s.year === 2025).map((sponsor) => (
-                <Card key={`s25-${sponsor.id}`} className="group hover:shadow-lg transition-all duration-300 bg-gradient-to-br from-white/60 to-wh/40 border border-accent/10 text-foreground">
+                <Card key={`s25-${sponsor.id}`} className="group hover:shadow-lg transition-all duration-300 bg-card border border-accent/10 text-foreground">
                   <CardContent>
                     <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center overflow-hidden p-2">
-                        {sponsor.logo !== "/placeholder.svg" ? (
+                      <div className="w-14 h-14 bg-accent/10 dark:bg-accent/20 rounded-lg flex items-center justify-center overflow-hidden p-2">
+                        {sponsor.logo !== "/placeholder.svg" ? ( 
                           <img src={sponsor.logo} alt={`${sponsor.name} logo`} className="max-w-full max-h-full object-contain" />
                         ) : (
                           <span className="text-lg font-bold text-primary">{sponsor.name.charAt(0)}</span>
