@@ -26,6 +26,8 @@ const Sponsors = () => {
       logo: "/logos/union-boi.png",
       description: "Leading public sector bank committed to social responsibility and community welfare.",
       contribution: "Financial Services Partner"
+      ,
+      year: 2025
     },
     {
       id: 4,
@@ -124,6 +126,8 @@ const Sponsors = () => {
       logo: "/logos/excelcare_logo.png",
       description: "Healthcare provider supporting medical assistance and community health programs.",
       contribution: "Healthcare Partner"
+      ,
+      year: 2025
     },
     {
       id: 18,
@@ -146,6 +150,23 @@ const Sponsors = () => {
       description: "Adventure and outdoor activity organizer supporting active lifestyle initiatives.",
       contribution: "Adventure Partner"
     }
+    ,
+    {
+      id: 21,
+      name: "IBM",
+      logo: "/logos/ibm.png",
+      description: "Technology partner supporting infrastructure and mentorship initiatives.",
+      contribution: "Technology Partner",
+      year: 2025
+    },
+    {
+      id: 22,
+      name: "TVS",
+      logo: "/logos/tvs.jpg",
+      description: "Automotive partner supporting mobility and event logistics. TVS sponsored free water for attendees at events.",
+      contribution: "Mobility Partner",
+      year: 2025
+    }
   ];
 
   // Contacts moved to Contact page
@@ -158,11 +179,11 @@ const Sponsors = () => {
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-background via-accent/5 to-primary/5 py-10 text-center">
           <div className="container mx-auto px-3">
-            <div className="inline-flex items-center px-4 py-2 bg-orange-100 text-orange-600 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
               Our Partners
             </div>
             <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-6">
-              Our <span className="text-orange-500">Sponsors</span> & <span className="text-green-600">Partners</span>
+              Our <span className="text-primary">Sponsors</span> & <span className="text-secondary">Partners</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
               We are grateful to our sponsors and partners who share our vision of supporting martyr families and making a meaningful impact in their lives.
@@ -172,32 +193,69 @@ const Sponsors = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
-                  <Building className="h-8 w-8 text-orange-500 mr-2" />
+                  <Building className="h-8 w-8 text-primary mr-2" />
                   <span className="text-3xl font-bold text-foreground">20+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Corporate Partners</p>
               </div>
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
-                  <Heart className="h-8 w-8 text-green-600 mr-2" />
+                  <Heart className="h-8 w-8 text-secondary mr-2" />
                   <span className="text-3xl font-bold text-foreground">₹54Lakhs+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Total Contributions</p>
               </div>
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
-                  <TrendingUp className="h-8 w-8 text-orange-500 mr-2" />
+                  <TrendingUp className="h-8 w-8 text-primary mr-2" />
                   <span className="text-3xl font-bold text-foreground">25+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Active Partnerships</p>
               </div>
               <div className="text-center">
                 <div className="flex items-center justify-center mb-3">
-                  <Users className="h-8 w-8 text-green-600 mr-2" />
+                  <Users className="h-8 w-8 text-secondary mr-2" />
                   <span className="text-3xl font-bold text-foreground">170+</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Families Benefited</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Sponsors'25 (dynamic from sponsors array) */}
+        <section className="py-10">
+          <div className="container mx-auto px-3 mb-8">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
+                Sponsors'25
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Welcome our sponsors for 2025 — proud partners supporting this year's events.
+              </p>
+            </div>
+
+            <div className="space-y-4 max-w-4xl mx-auto">
+              {sponsors.filter(s => s.year === 2025).map((sponsor) => (
+                <Card key={`s25-${sponsor.id}`} className="group hover:shadow-lg transition-all duration-300 bg-card border border-accent/10 text-foreground">
+                  <CardContent>
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 bg-accent/10 dark:bg-accent/20 rounded-lg flex items-center justify-center overflow-hidden p-2">
+                        {sponsor.logo !== "/placeholder.svg" ? ( 
+                          <img src={sponsor.logo} alt={`${sponsor.name} logo`} className="max-w-full max-h-full object-contain" />
+                        ) : (
+                          <span className="text-lg font-bold text-primary">{sponsor.name.charAt(0)}</span>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold">{sponsor.name}</h3>
+                        <p className="text-sm text-primary font-medium">{sponsor.contribution}</p>
+                        <p className="text-sm text-muted-foreground mt-2">{sponsor.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>

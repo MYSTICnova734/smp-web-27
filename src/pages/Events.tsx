@@ -15,7 +15,8 @@ const Events = () => {
       description: "Every laugh, every moment of connection reminded us what Samarpana is truly about- spreading love, showing up, and giving back with heart.",
       category: "Charity",
       status: "Completed",
-      instagramLink: "https://www.instagram.com/p/DMP4mxsSTWt/"
+      instagramLink: "https://www.instagram.com/p/DMP4mxsSTWt/",
+      image: "/smp_imgs/donation-drive.jpg",
     },
     {
       id: 2,
@@ -25,7 +26,8 @@ const Events = () => {
       description: "Some promises travel all the way to the frontlines, let’s remember our brothers and sisters at the border, this Rakshabandhan.",
       category: "Cultural",
       status: "completed",
-      instagramLink: "https://www.instagram.com/p/DNGdNzRyVaF/"
+      instagramLink: "https://www.instagram.com/p/DNGdNzRyVaF/",
+      image: "/smp_imgs/veeron-ki-rakhi.png",
     },
     {
       id: 3,
@@ -35,13 +37,46 @@ const Events = () => {
       description: "Celebrating the 79th Independence Day, every moment was a reminder of the sacrifices that gifted us freedom and the unity that keeps it alive. Jai Hind!",
       category: "Cultural",
       status: "completed",
-      instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/?img_index=1"
+      instagramLink: "https://www.instagram.com/p/DNZqTn8yCT5/?img_index=1",
+      image: "/smp_imgs/independence-day.JPG",
     },
-  
+    {
+      id: 4,
+      title: "Bake Sale",
+      date: "Monday, 15 Sept 2025",
+      location: "OAT, PESU",
+      description: "A sweet fundraiser by Samarpana—grab a treat and support the cause!",
+      category: "Fundraiser",
+      status: "completed",
+      instagramLink: "https://www.instagram.com/reel/DOrMchRk4MX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      image: "/smp_imgs/bake_sale.png",
+    },
+    {
+      id: 5,
+      title: "Raas Leher 2025",
+      date: "7th & 28th September, 2025",
+      location: "GJB Quadrangle, PESU",
+      description: "Dance, colors, and celebration—our Garba nights were full of energy and joy!",
+      category: "Cultural",
+      status: "completed",
+      instagramLink: "https://www.instagram.com/reel/DPHlWZkE8fW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      image: "/smp_imgs/garba_now2.jpg",
+    },
+    {
+      id: 6,
+      title: "Code of Honour 2.0",
+      date: "11 & 12 Oct, 2025",
+      location: "PESU52",
+      description: "Our flagship hackathon in collaboration with Shunya: The Math Tech Club of PESU focusing on real-world problem solving for defense and society.",
+      category: "Hackathon",
+      status: "completed",
+      instagramLink: "https://www.instagram.com/reel/DPA5ZIakvii/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      image: "/smp_imgs/coh.jpeg",
+    },
   ];
 
   const getStatusColor = (status: string) => {
-    return status === "completed" ? "secondary" : "default";
+    return status?.toLowerCase() === "completed" ? "secondary" : "default";
   };
 
   return (
@@ -79,23 +114,17 @@ const Events = () => {
                 >
                   {/* Image Container */}
                   <div className="md:w-1/2 bg-accent/10 rounded-lg flex items-center justify-center min-h-[300px] overflow-hidden">
-                    {event.title === "Veero Ki Rakhi" ? (
-                      <img 
-                        src="/smp_imgs/veeron-ki-rakhi.png" 
-                        alt="Veeron Ki Rakhi" 
+                    {event.image ? (
+                      <img
+                        src={event.image}
+                        alt={event.title}
                         className="w-full h-full object-cover"
-                      />
-                    ) : event.title === "Donation Drive" ? (
-                      <img 
-                        src="/smp_imgs/donation-drive.jpg" 
-                        alt="Donation Drive" 
-                        className="w-full h-full object-cover"
-                      />
-                    ) : event.title === "Independence Day Celebration" ? (
-                      <img 
-                        src="/smp_imgs/independence-day.JPG" 
-                        alt="Independence Day" 
-                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          // Fallback if the browser can't render HEIC or the asset is missing
+                          if (!e.currentTarget.src.endsWith('/placeholder.svg')) {
+                            e.currentTarget.src = '/placeholder.svg';
+                          }
+                        }}
                       />
                     ) : (
                       <div className="text-center p-6">
@@ -154,14 +183,13 @@ const Events = () => {
                       </CardFooter>
                     </Card>
                   </div>
+
                 </div>
               ))}
             </div>
           </div>
         </section>
-
       </main>
-
       <Footer />
     </div>
   );
