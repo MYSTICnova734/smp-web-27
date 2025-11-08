@@ -223,6 +223,7 @@ const Sponsors = () => {
           </div>
         </section>
 
+
         {/* Sponsors'25 (dynamic from sponsors array) */}
         <section className="py-10">
           <div className="container mx-auto px-3 mb-8">
